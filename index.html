@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Financiera Familiar — Luis, Stefanie y Diego</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #00A889;
+    --teal-dark: #007a63;
+    --teal-light: #d4f5ec;
+    --teal-soft: #e8faf4;
+    --orange: #d97757;
+    --orange-light: #fde8e0;
+    --warning: #f0b429;
+    --warning-light: #fff8e7;
+    --danger: #c0392b;
+    --danger-light: #fde2e0;
+    --reddit: #ff4500;
+    --reddit-light: #ffe5d9;
+    --instagram: #E4405F;
+    --instagram-light: #fde0e6;
+    --facebook: #1877F2;
+    --facebook-light: #e0ecfc;
+    --bg: #f7f9fb;
+    --text: #1a2332;
+    --text-muted: #5a6878;
+    --border: #eef0f3;
+    --white: #ffffff;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px 16px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    padding: 40px 36px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+  }
+  .header .greeting { font-size: 14px; opacity: 0.9; margin-bottom: 8px; }
+  .header h1 { font-size: 30px; margin-bottom: 12px; letter-spacing: -0.4px; line-height: 1.3; }
+  .header p { opacity: 0.95; font-size: 16px; max-width: 720px; line-height: 1.65; }
+
+  /* TOC */
+  .toc {
+    background: white;
+    padding: 24px 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .toc h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: section;
+  }
+  .toc li {
+    counter-increment: section;
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: counter(section);
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 700;
+    font-size: 13px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    flex: 1;
+  }
+  .toc a:hover { color: var(--teal); }
+
+  /* SECTIONS */
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    scroll-margin-top: 20px;
+  }
+  .section-number {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+  .section .lead {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .section h3 {
+    font-size: 18px;
+    margin: 24px 0 12px 0;
+  }
+  .section p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .section ul, .section ol {
+    margin: 12px 0 16px 24px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .section ul li, .section ol li { margin-bottom: 6px; }
+  .section a {
+    color: var(--teal-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--teal-light);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+  .section a:hover {
+    text-decoration-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ANALOGY BOXES */
+  .analogy-box {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin: 20px 0;
+  }
+  .analogy-box .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .analogy-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .analogy-box .emoji { font-size: 22px; margin-right: 8px; }
+
+  /* MYTH/REALITY */
+  .myth-reality {
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .myth-side {
+    padding: 20px 24px;
+    background: var(--orange-light);
+  }
+  .reality-side {
+    padding: 20px 24px;
+    background: var(--teal-soft);
+    border-top: 1.5px solid var(--border);
+  }
+  .myth-side .label, .reality-side .label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .myth-side .label { color: #b54a26; }
+  .reality-side .label { color: var(--teal-dark); }
+  .myth-side p, .reality-side p { font-size: 15px; line-height: 1.7; margin: 0; }
+
+  /* RISK GRID */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) { .risk-grid { grid-template-columns: 1fr; } }
+  .risk-card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    border-top: 4px solid;
+  }
+  .risk-card.visible-risk { border-top-color: var(--warning); }
+  .risk-card.hidden-risk { border-top-color: var(--orange); }
+  .risk-card h4 { font-size: 14px; margin-bottom: 6px; }
+  .risk-card .desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .risk-card .icon { font-size: 20px; margin-bottom: 8px; }
+
+  /* COMPARE SECTION */
+  .compare-intro {
+    background: var(--warning-light);
+    border-left: 4px solid var(--warning);
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    border-top: 5px solid;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .compare-card.option-a { border-top-color: var(--orange); }
+  .compare-card.option-b { border-top-color: var(--teal); }
+  .compare-card .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .option-a .badge { background: var(--orange-light); color: #b54a26; }
+  .option-b .badge { background: var(--teal-light); color: #006b56; }
+  .compare-card h3 { font-size: 22px; margin-bottom: 4px; }
+  .compare-card .tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .compare-card .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 20px 0 8px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-card table { width: 100%; border-collapse: collapse; }
+  .compare-card td {
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #f5f7fa;
+  }
+  .compare-card td:first-child { color: var(--text-muted); }
+  .compare-card td:last-child { text-align: right; font-weight: 600; }
+  .compare-card .total-row td {
+    border-top: 2px solid var(--text);
+    border-bottom: none;
+    padding-top: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .compare-card .key-stat {
+    background: #fafbfc;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .compare-card .key-stat .number {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .option-a .key-stat .number { color: #b54a26; }
+  .option-b .key-stat .number { color: #006b56; }
+  .compare-card .key-stat .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* H2H */
+  .h2h-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+  }
+  .h2h-card h3 { font-size: 18px; margin-bottom: 16px; }
+  .h2h-table { width: 100%; border-collapse: collapse; }
+  .h2h-table th {
+    text-align: left;
+    padding: 12px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    border-bottom: 2px solid var(--text);
+  }
+  .h2h-table th.center { text-align: center; }
+  .h2h-table th.right { text-align: right; }
+  .h2h-table td {
+    padding: 14px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .h2h-table td.center { text-align: center; }
+  .h2h-table td.right { text-align: right; }
+  .h2h-table td .winner-tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-left: 6px;
+  }
+  .h2h-table td.value-bad { color: #b54a26; }
+  .h2h-table td.value-good { color: var(--teal-dark); font-weight: 600; }
+
+  /* INVESTMENT OPTION CARD */
+  .invest-option {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border: 1.5px solid var(--border);
+  }
+  .invest-header {
+    background: linear-gradient(135deg, var(--teal-soft) 0%, white 100%);
+    padding: 22px 26px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .invest-header h4 { font-size: 19px; margin-bottom: 6px; }
+  .invest-header .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .invest-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 18px 26px;
+    background: #fafbfc;
+    border-bottom: 1.5px solid var(--border);
+  }
+  @media (max-width: 720px) { .invest-meta { grid-template-columns: repeat(2, 1fr); } }
+  .meta-pill { text-align: center; }
+  .meta-pill .meta-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .meta-pill .meta-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+  .invest-body { padding: 22px 26px; }
+  .invest-body p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .pros-cons-mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .pros-cons-mini { grid-template-columns: 1fr; } }
+  .pros-mini, .cons-mini {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .pros-mini { background: var(--teal-soft); }
+  .cons-mini { background: var(--orange-light); }
+  .pros-mini .title, .cons-mini .title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .pros-mini .title { color: var(--teal-dark); }
+  .cons-mini .title { color: #b54a26; }
+  .pros-mini ul, .cons-mini ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pros-mini li, .cons-mini li {
+    padding: 2px 0 2px 16px;
+    position: relative;
+    line-height: 1.55;
+    margin: 0;
+    font-size: 13px;
+  }
+  .pros-mini li::before { content: '+'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .cons-mini li::before { content: '−'; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+
+  /* HOW TO BOX */
+  .howto-box {
+    background: #f5f9ff;
+    border-left: 4px solid #2c4f9e;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 16px 0;
+  }
+  .howto-box .howto-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c4f9e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .howto-box ol {
+    margin: 0 0 0 20px;
+    padding: 0;
+  }
+  .howto-box ol li {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+    padding-left: 6px;
+  }
+  .howto-box .effort {
+    display: inline-block;
+    background: white;
+    border: 1.5px solid #2c4f9e;
+    color: #2c4f9e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* PLATFORM CARDS - FIDELITY VS VANGUARD */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) { .platform-grid { grid-template-columns: 1fr; } }
+  .platform-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .platform-card.fidelity { border-top: 4px solid #00857c; }
+  .platform-card.vanguard { border-top: 4px solid #96151d; }
+  .platform-card h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .platform-card .platform-tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .fund-tier {
+    background: #fafbfc;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+  }
+  .fund-tier.conservative { border-left-color: var(--teal); }
+  .fund-tier.balanced { border-left-color: var(--warning); }
+  .fund-tier.aggressive { border-left-color: var(--orange); }
+  .fund-tier .tier-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  .fund-tier.conservative .tier-label { color: var(--teal-dark); }
+  .fund-tier.balanced .tier-label { color: #8a6914; }
+  .fund-tier.aggressive .tier-label { color: #b54a26; }
+  .fund-tier .ticker {
+    font-family: 'SF Mono', Monaco, monospace;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13px;
+    margin-right: 6px;
+  }
+  .fund-tier .fund-name { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* RECOMMENDATION CALLOUT */
+  .recommend-callout {
+    background: var(--teal-light);
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .recommend-callout strong { color: var(--teal-dark); }
+  .recommend-callout .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--teal-dark);
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* DIEGO HIGHLIGHT BOX */
+  .diego-box {
+    background: linear-gradient(135deg, #fef8f3 0%, #fef3e6 100%);
+    border: 2px solid var(--warning);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 20px 0;
+  }
+  .diego-box h3 {
+    color: #8a6914;
+    margin-top: 0;
+  }
+  .diego-box .highlight-num {
+    background: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    border-left: 3px solid var(--warning);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* DECISION STEP */
+  .decision-step {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #fafbfc;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .decision-step .step-num {
+    background: var(--teal);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .decision-step .step-content { flex: 1; }
+  .decision-step h4 { font-size: 16px; margin-bottom: 6px; }
+  .decision-step p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .decision-step .step-time {
+    display: inline-block;
+    font-size: 12px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* PROTECTIVE BOX */
+  .protective-box {
+    background: linear-gradient(135deg, #fff8e7 0%, #fef3d4 100%);
+    border-left: 4px solid var(--warning);
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin: 20px 0;
+  }
+  .protective-box h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #8a6914;
+  }
+  .protective-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .protective-box li {
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 24px;
+    position: relative;
+    margin: 0;
+  }
+  .protective-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--warning);
+    font-weight: 700;
+  }
+
+  /* REGULATOR BOX */
+  .regulator-box {
+    background: white;
+    border: 2px solid var(--danger);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .regulator-box .label {
+    display: inline-block;
+    background: var(--danger);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .regulator-box h4 { font-size: 17px; margin-bottom: 10px; }
+  .regulator-box .quote {
+    font-style: italic;
+    border-left: 3px solid var(--danger);
+    padding: 10px 18px;
+    background: #fafbfc;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .regulator-box .source {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  /* FINAL REC */
+  .final-rec {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .final-rec h2 { font-size: 26px; margin-bottom: 12px; }
+  .final-rec p {
+    font-size: 16px;
+    opacity: 0.95;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .final-rec .highlight {
+    background: rgba(255,255,255,0.18);
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .final-rec .highlight strong { font-size: 17px; }
+  .final-rec a {
+    color: white;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  /* MESSAGE BOX */
+  .message-box {
+    background: white;
+    border: 2px solid var(--teal);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+  .message-box .from {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+  .message-box .body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+
+  /* SOCIAL MEDIA SECTION */
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .social-grid { grid-template-columns: 1fr; } }
+  .social-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: all 0.2s;
+  }
+  .social-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .social-card.spanish { border-left: 4px solid #2c4f9e; }
+  .social-card.english { border-left: 4px solid var(--teal); }
+  .social-card .creator-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .social-card .creator-name a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .social-card .creator-name a:hover { color: var(--teal); }
+  .social-card .creator-handle {
+    font-size: 12px;
+    color: var(--instagram);
+    margin-bottom: 8px;
+    font-family: monospace;
+    font-weight: 600;
+  }
+  .social-card .creator-focus {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .social-card .platform-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .social-card .platform-link {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .social-card .platform-link.ig {
+    background: var(--instagram-light);
+    color: var(--instagram);
+  }
+  .social-card .platform-link.ig:hover {
+    background: var(--instagram);
+    color: white;
+  }
+  .social-card .platform-link.fb {
+    background: var(--facebook-light);
+    color: var(--facebook);
+  }
+  .social-card .platform-link.fb:hover {
+    background: var(--facebook);
+    color: white;
+  }
+  .social-card .platform-link.yt {
+    background: #fde0e0;
+    color: #c00;
+  }
+  .social-card .platform-link.yt:hover {
+    background: #c00;
+    color: white;
+  }
+  .social-card .lang-tag {
+    display: inline-block;
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .social-card.spanish .lang-tag { background: #e0e9fc; color: #2c4f9e; border-color: #2c4f9e; }
+  .social-card.english .lang-tag { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal); }
+
+  /* REDDIT SECTION */
+  .reddit-section {
+    background: var(--reddit-light);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    border-left: 4px solid var(--reddit);
+  }
+  .reddit-section h3 {
+    color: var(--reddit);
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .reddit-section p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .reddit-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .reddit-list { grid-template-columns: 1fr; } }
+  .reddit-item {
+    background: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .reddit-item .sub-name {
+    font-weight: 700;
+    color: var(--reddit);
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .reddit-item .sub-name:hover { text-decoration: underline; }
+  .reddit-item .sub-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .reddit-item .sub-members {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* RESOURCES */
+  .resource-section { margin: 24px 0; }
+  .resource-section h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: var(--teal-dark);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--teal-light);
+  }
+  .resource-list { list-style: none; padding: 0; margin: 0; }
+  .resource-item {
+    padding: 14px 16px;
+    background: #fafbfc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--teal);
+  }
+  .resource-item .res-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .resource-item .res-title a {
+    color: var(--teal-dark);
+    text-decoration: none;
+  }
+  .resource-item .res-title a:hover { text-decoration: underline; }
+  .resource-item .res-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .resource-item .res-type {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .resource-item .res-type.regulator { background: var(--danger-light); color: var(--danger); }
+  .resource-item .res-type.spanish { background: #e0e9fc; color: #2c4f9e; }
+  .resource-item .res-type.tool { background: #e8d5fa; color: #6b3fa0; }
+
+  /* CONCEPT CARDS */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) { .concept-grid { grid-template-columns: 1fr; } }
+  .concept-card {
+    background: #fafbfc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+  }
+  .concept-card .icon { font-size: 32px; margin-bottom: 10px; }
+  .concept-card h4 { font-size: 16px; margin-bottom: 8px; }
+  .concept-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* INTRO HOOK */
+  .intro-hook {
+    background: white;
+    padding: 28px 32px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    border-left: 5px solid var(--teal);
+  }
+  .intro-hook h2 { font-size: 22px; margin-bottom: 12px; }
+  .intro-hook p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* TOOLS */
+  .tools-section {
+    background: linear-gradient(135deg, #f5f9ff 0%, #e8f3ff 100%);
+    border: 2px dashed #6b8db8;
+    border-radius: 14px;
+    padding: 28px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .tools-section h3 {
+    color: #2c4f9e;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .tools-section p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) { .stat-row { grid-template-columns: 1fr; } }
+  .stat-item {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-item .num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    letter-spacing: -0.5px;
+  }
+  .stat-item .desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* PROS CONS */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .pros-cons { grid-template-columns: 1fr; } }
+  .pros, .cons {
+    padding: 16px 20px;
+    border-radius: 10px;
+  }
+  .pros { background: var(--teal-soft); }
+  .cons { background: var(--orange-light); }
+  .pros h5, .cons h5 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .pros h5 { color: var(--teal-dark); }
+  .cons h5 { color: #b54a26; }
+  .pros ul, .cons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pros li, .cons li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .pros li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .cons li::before { content: '✗'; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+
+  /* FOOTER */
+  .footer {
+    background: white;
+    padding: 24px 28px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--teal);
+    margin-top: 32px;
+    line-height: 1.7;
+  }
+
+  /* MAIN VIEW TABS */
+  .main-tabs {
+    background: white;
+    border-radius: 14px;
+    padding: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 6px;
+  }
+  .main-tab {
+    flex: 1;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .main-tab:hover { background: var(--bg); color: var(--text); }
+  .main-tab.active {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 168, 137, 0.25);
+  }
+  .main-tab .tab-icon { font-size: 18px; }
+  .main-tab .tab-subtitle {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+  .main-tab.active .tab-subtitle { color: rgba(255,255,255,0.9); }
+  .main-view { display: none; }
+  .main-view.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 720px) {
+    .main-tabs { flex-direction: column; }
+    .main-tab { padding: 14px; }
+  }
+
+  /* TOOLS PAGE STYLES */
+  .tools-intro {
+    background: linear-gradient(135deg, #f5f9ff 0%, #e8f3ff 100%);
+    border-left: 5px solid #2c4f9e;
+    padding: 32px 36px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  .tools-intro h2 {
+    font-size: 26px;
+    color: #2c4f9e;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .tools-intro p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 0;
+  }
+
+  .tool-tabs {
+    display: flex;
+    gap: 4px;
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tool-tab {
+    flex: 1;
+    min-width: 130px;
+    padding: 11px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tool-tab:hover { background: var(--bg); color: var(--text); }
+  .tool-tab.active { background: #2c4f9e; color: white; }
+  .tool-content { display: none; }
+  .tool-content.active { display: block; }
+
+  .tool-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .tool-card h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .tool-card .tool-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* INPUT CONTROLS */
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) { .input-grid { grid-template-columns: 1fr; } }
+  .input-group { margin-bottom: 18px; }
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .input-group .help {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--teal);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--teal);
+  }
+  .range-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .range-value {
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 15px;
+  }
+
+  /* RESULT BOXES */
+  .result-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  .result-box.alert {
+    background: var(--orange-light);
+    border-left-color: var(--orange);
+  }
+  .result-box .result-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .result-box .result-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 4px 0;
+  }
+  .result-box .result-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* CHART */
+  .chart-container {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+
+  /* COMPARE BOXES (TOOL) */
+  .tool-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 720px) { .tool-compare-grid { grid-template-columns: 1fr; } }
+  .tool-compare-box {
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid;
+  }
+  .tool-compare-box.iul { border-color: var(--orange); background: var(--orange-light); }
+  .tool-compare-box.term { border-color: var(--teal); background: var(--teal-light); }
+  .tool-compare-box h4 { font-size: 15px; margin-bottom: 4px; }
+  .tool-compare-box .big-number {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+  .tool-compare-box.iul .big-number { color: #b54a26; }
+  .tool-compare-box.term .big-number { color: #006b56; }
+  .tool-compare-box .small { font-size: 12px; color: var(--text-muted); }
+
+  /* VERDICT */
+  .verdict-card {
+    background: linear-gradient(135deg, #fafbfc 0%, white 100%);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 16px;
+  }
+  .verdict-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .verdict-msg {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* SCENARIO BUTTONS */
+  .scenario-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .scenario-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .scenario-btn:hover { border-color: var(--teal); }
+  .scenario-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  /* SCENARIO TABLE */
+  .scenario-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .scenario-table th {
+    text-align: left;
+    padding: 12px 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--text);
+  }
+  .scenario-table td {
+    padding: 14px 8px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .scenario-table td.num {
+    text-align: right;
+    font-weight: 600;
+  }
+  .scenario-table tr.highlighted { background: #f0fdf9; }
+
+  /* INFO BANNER */
+  .info-banner {
+    background: var(--warning-light);
+    border-left: 4px solid var(--warning);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .checklist-item:hover { border-color: var(--teal); background: #fafbfc; }
+  .checklist-item.checked {
+    background: var(--teal-light);
+    border-color: var(--teal);
+  }
+  .checklist-item .checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e0;
+    border-radius: 6px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .checklist-item.checked .checkbox {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .checklist-item.checked .checkbox::after {
+    content: '✓';
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .checklist-item .text { font-size: 14px; flex: 1; }
+  .checklist-item.checked .text { text-decoration: line-through; color: var(--text-muted); }
+  .checklist-item .priority {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .priority.crit { background: #fde8e0; color: #b54a26; }
+  .priority.high { background: var(--warning-light); color: #8a6914; }
+  .priority.med { background: var(--teal-light); color: #006b56; }
+
+  /* GLOSSARY */
+  .glossary-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .glossary-term {
+    font-weight: 700;
+    color: var(--teal);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .glossary-term::after {
+    content: '+';
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .glossary-item.open .glossary-term::after { transform: rotate(45deg); }
+  .glossary-def {
+    display: none;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .glossary-item.open .glossary-def { display: block; }
+
+  .urgent-message {
+    background: #FFF3E0;
+    border-left: 4px solid #E65100;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #6B2C00;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="greeting">Para Luis, Stefanie y Diego · Mayo 2026</div>
+    <h1>Una guía clara y operativa para tomar una decisión financiera bien informada</h1>
+    <p>Esta guía está diseñada para que no solo entiendan qué decisión tomar — sino para que puedan ejecutarla paso a paso con enlaces directos a cada herramienta. Sin tecnicismos. Sin presión. Tómense el tiempo que necesiten.</p>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="showMainView('guide')">
+      <span class="tab-icon">📖</span>
+      <div>
+        <div>Guía Principal</div>
+        <div class="tab-subtitle">Empiecen aquí</div>
+      </div>
+    </button>
+    <button class="main-tab" onclick="showMainView('tools')">
+      <span class="tab-icon">🧮</span>
+      <div>
+        <div>Herramientas Avanzadas</div>
+        <div class="tab-subtitle">Para cuando quieran profundizar</div>
+      </div>
+    </button>
+  </div>
+
+  <div id="view-guide" class="main-view active">
+
+  <div class="toc">
+    <h3>📚 Lo que veremos</h3>
+    <ol>
+      <li><a href="#parte1">Lo básico: seguro vs. inversión</a></li>
+      <li><a href="#parte2">El mito del "libre de riesgo"</a></li>
+      <li><a href="#parte3">Las dos opciones, lado a lado</a></li>
+      <li><a href="#parte4">Sus opciones de inversión: paso a paso operativo</a></li>
+      <li><a href="#parte5">Construir el futuro de Diego (sin seguro de vida)</a></li>
+      <li><a href="#parte6">Fidelity vs. Vanguard: cuál escoger</a></li>
+      <li><a href="#parte7">¿Cómo se hace todo esto sin que consuma tiempo?</a></li>
+      <li><a href="#parte8">¿Por qué Héctor les ofreció el IUL?</a></li>
+      <li><a href="#parte9">Plan de 4 semanas con enlaces directos</a></li>
+      <li><a href="#parte10">Mensaje sugerido para Héctor</a></li>
+      <li><a href="#parte11">Comunidades y educadores para seguir aprendiendo</a></li>
+    </ol>
+  </div>
+
+  <div class="intro-hook">
+    <h2>👋 Antes de empezar</h2>
+    <p>Lo que les ofrecieron no es un fraude — es un producto financiero real. Pero hay <strong>tres cosas importantes</strong> que necesitan saber: primero, que existen alternativas mejores; segundo, que la palabra "libre de riesgo" no significa lo que parece; y tercero, que <strong>el seguro de vida sobre Diego no es lo más beneficioso para él</strong> — hay vehículos de inversión específicos que pueden hacer crecer su futuro mucho más. Vamos a verlo todo paso a paso.</p>
+  </div>
+
+  <div class="section" id="parte1">
+    <span class="section-number">Parte 1 · Lo básico</span>
+    <h2>¿Qué es un seguro y qué es una inversión?</h2>
+    <p class="lead">Hay dos cosas que ustedes quieren lograr con ese $250 mensual: <strong>(1)</strong> proteger a la familia si algo le pasa a Luis o Stefanie, y <strong>(2)</strong> ahorrar/invertir para el futuro. Son dos cosas distintas.</p>
+
+    <div class="analogy-box">
+      <div class="label"><span class="emoji">🛡</span> ¿Qué es un seguro de vida?</div>
+      <p>Imaginen que cada mes le pagan al "casino" $30. Si algo le pasa a Luis durante ese mes, el casino le da a Stefanie $1,000,000. Si nada pasa, no recuperan nada — pero también nadie se quedó sin protección. <strong>El seguro existe para proteger contra catástrofes, no para hacerse rico.</strong></p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="label"><span class="emoji">🌱</span> ¿Qué es una inversión a largo plazo?</div>
+      <p>Imaginen que cada mes ponen $100 en una "cuenta especial" que va creciendo poco a poco. Hay diferentes tipos: algunas crecen lento pero seguro (CDs), otras crecen más rápido con altibajos (acciones). <strong>Hay opciones para todos los perfiles, incluso para los más conservadores.</strong></p>
+    </div>
+
+    <h3>Cuatro palabras técnicas que necesitan conocer</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="icon">📊</div>
+        <h4>Index Fund</h4>
+        <p>Una "canasta" que compra automáticamente pedacitos de cientos de empresas. Por ejemplo, un index fund del S&amp;P 500 te da pedacitos de Apple, Microsoft, Walmart, etc. Forma más simple y barata de invertir.</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">🤖</div>
+        <h4>ETF</h4>
+        <p>Primo cercano del index fund. Para alguien que solo quiere "comprar y olvidarse," se comportan casi igual.</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">🏦</div>
+        <h4>Brokerage</h4>
+        <p>Empresa donde abres cuenta para guardar inversiones. Las tres más conocidas: Fidelity, Vanguard, Charles Schwab. Funcionan como un banco pero para inversiones.</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">📈</div>
+        <h4>Expense Ratio</h4>
+        <p>Lo que cobra un fondo al año. Index fund moderno cobra 0.00-0.05%. Un IUL cobra "expense ratio efectivo" del 1-3% (mucho más).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="parte2">
+    <span class="section-number">Parte 2 · La conversación honesta</span>
+    <h2>El mito del "libre de riesgo"</h2>
+    <p class="lead">Sé que en la conversación con Héctor uno de los argumentos que más les llamó la atención fue que el IUL es "libre de riesgo." Esto merece una explicación cuidadosa.</p>
+
+    <div class="myth-reality">
+      <div class="myth-side">
+        <div class="label">⚠ Lo que se les dijo</div>
+        <p>"El IUL es libre de riesgo. Si el mercado baja, ustedes no pierden nada. Tienen un piso de 0%."</p>
+      </div>
+      <div class="reality-side">
+        <div class="label">✓ La realidad completa</div>
+        <p>El IUL solo protege contra <strong>un tipo de riesgo</strong>: la caída directa del mercado. La frase "libre de riesgo" oculta al menos cinco otros riesgos reales.</p>
+      </div>
+    </div>
+
+    <h3>Los cinco riesgos que NO les mencionaron</h3>
+
+    <div class="risk-grid">
+      <div class="risk-card hidden-risk"><div class="icon">📈</div><h4>1. Costos crecientes</h4><p class="desc">El costo interno del seguro sube con la edad. A los 60-70 años puede consumir todo lo ahorrado.</p></div>
+      <div class="risk-card hidden-risk"><div class="icon">🔒</div><h4>2. Cambios unilaterales</h4><p class="desc">La compañía puede bajar el "techo" de ganancias. Lo que firmaron hoy no es lo que tendrán en 10 años.</p></div>
+      <div class="risk-card hidden-risk"><div class="icon">💸</div><h4>3. Cancelación temprana</h4><p class="desc">Si pausan pagos en los primeros 10-15 años, los cargos pueden consumir 50-100% de lo acumulado.</p></div>
+      <div class="risk-card hidden-risk"><div class="icon">⚡</div><h4>4. "Lapse" (colapso)</h4><p class="desc">Si los costos exceden el valor, la póliza se cancela automáticamente. Sin seguro y sin dinero.</p></div>
+      <div class="risk-card hidden-risk"><div class="icon">🧮</div><h4>5. Riesgo fiscal</h4><p class="desc">Si toman préstamos contra la póliza y ésta colapsa, Hacienda puede cobrar impuestos.</p></div>
+      <div class="risk-card visible-risk"><div class="icon">📉</div><h4>El único riesgo que SÍ eliminan</h4><p class="desc">El piso de 0% protege contra caída del S&amp;P 500. Pero los costos del seguro siguen consumiendo igualmente.</p></div>
+    </div>
+
+    <h3>No me crean a mí. Esto lo dicen los reguladores oficiales.</h3>
+
+    <div class="regulator-box">
+      <span class="label">⚖ Advertencia oficial del Estado de Nueva York</span>
+      <h4>NYDFS emitió alerta tras casi 1,400 quejas de consumidores</h4>
+      <div class="quote">"Muchos clientes encontraron que sus pólizas habían colapsado, sin valor en efectivo, debido a caídas en tasas de interés, volatilidad del mercado y otros factores. O fueron requeridos a pagar primas adicionales muy grandes para mantener su cobertura activa." <br>— Linda Lacewell, Superintendente NYDFS</div>
+      <p class="source">Fuente: <a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr1902211" target="_blank">Alerta oficial del NYDFS</a></p>
+    </div>
+
+    <p>El <em>Wall Street Journal</em> ha publicado múltiples investigaciones sobre familias que perdieron dinero con productos similares. Existen <strong>demandas colectivas activas</strong> contra compañías que vendieron IULs con proyecciones engañosas.</p>
+
+    <div class="protective-box">
+      <h4>💡 La verdad sobre el riesgo</h4>
+      <ul>
+        <li>Toda decisión financiera tiene algún riesgo. La pregunta correcta no es "¿cómo evito el riesgo?" sino "¿qué tipo de riesgo estoy tomando y vale la pena?"</li>
+        <li>Productos genuinamente sin riesgo de pérdida existen: <strong>CDs FDIC, bonos del Tesoro, cuentas de alto rendimiento</strong>.</li>
+        <li>Si quieren estabilidad real, hay opciones más simples y honestas. Las verán en la Parte 4.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="parte3">
+    <span class="section-number">Parte 3 · La comparación</span>
+    <h2>Las dos opciones principales, lado a lado</h2>
+    <p class="lead">Aquí están las dos estrategias usando los mismos $250 mensuales durante 30 años.</p>
+
+    <div class="compare-intro"><strong>📌 Cómo leer esto:</strong> Ambas opciones cuestan lo mismo al mes. La diferencia está en cómo se reparte ese dinero entre <em>protección</em> y <em>crecimiento</em>, y cuánto reciben al final.</div>
+
+    <div class="compare-grid">
+      <div class="compare-card option-a">
+        <span class="badge">Opción A · Lo que les ofrecen</span>
+        <h3>Seguro IUL combinado</h3>
+        <p class="tagline">Tres pólizas con componente de inversión incorporado</p>
+        <div class="key-stat"><div class="number">$250.30</div><div class="label">Pagan al mes</div></div>
+        <div class="section-label">Protección si algo pasa</div>
+        <table>
+          <tr><td>Stefanie</td><td>$150,000</td></tr>
+          <tr><td>Luis</td><td>$126,786</td></tr>
+          <tr><td>Diego</td><td>$150,000</td></tr>
+          <tr class="total-row"><td>Total cobertura</td><td>$426,786</td></tr>
+        </table>
+        <div class="section-label">Crecimiento en 30 años</div>
+        <table>
+          <tr><td>Total aportado</td><td>$90,108</td></tr>
+          <tr><td>Valor estimado al final</td><td>~$95,000</td></tr>
+          <tr><td>"Ganancia"</td><td>~$5,000</td></tr>
+        </table>
+      </div>
+
+      <div class="compare-card option-b">
+        <span class="badge">Opción B · Lo recomendado</span>
+        <h3>Seguro simple + Ahorro inteligente</h3>
+        <p class="tagline">Seguro económico que solo protege + cuentas que solo crecen</p>
+        <div class="key-stat"><div class="number">$250.00</div><div class="label">Pagan al mes</div></div>
+        <div class="section-label">Protección si algo pasa</div>
+        <table>
+          <tr><td>Stefanie</td><td>$750,000</td></tr>
+          <tr><td>Luis</td><td>$1,000,000</td></tr>
+          <tr><td>Diego (en parte 5)</td><td>Sin seguro, sí inversión</td></tr>
+          <tr class="total-row"><td>Total cobertura padres</td><td>$1,750,000</td></tr>
+        </table>
+        <div class="section-label">Crecimiento en 30 años</div>
+        <table>
+          <tr><td>Total invertido</td><td>$60,120</td></tr>
+          <tr><td>Valor estimado al final</td><td>~$200,000</td></tr>
+          <tr><td>"Ganancia"</td><td>~$140,000</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="h2h-card">
+      <h3>📊 Comparación punto por punto</h3>
+      <table class="h2h-table">
+        <thead><tr><th>Lo que importa</th><th class="center">Opción A (IUL)</th><th class="right">Opción B (Term + Ahorro)</th></tr></thead>
+        <tbody>
+          <tr><td>Protección si Luis fallece</td><td class="center value-bad">$126,786</td><td class="right value-good">$1,000,000 <span class="winner-tag">8x más</span></td></tr>
+          <tr><td>Crecimiento en 30 años</td><td class="center value-bad">~$95,000</td><td class="right value-good">~$200,000 <span class="winner-tag">2x más</span></td></tr>
+          <tr><td>Liquidez si necesitan dinero</td><td class="center value-bad">Con penalidades</td><td class="right value-good">Sí, sin penalidad</td></tr>
+          <tr><td>Si pausan pagos en año 3</td><td class="center value-bad">Pierden ~80% aportado</td><td class="right value-good">El ahorro sigue creciendo</td></tr>
+          <tr><td>Pueden ajustar nivel de riesgo</td><td class="center value-bad">No, fijo en contrato</td><td class="right value-good">Sí, eligen ustedes</td></tr>
+          <tr><td>Comisión al vendedor</td><td class="center value-bad">Alta (50-100% año 1)</td><td class="right value-good">Mínima o ninguna</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="parte4">
+    <span class="section-number">Parte 4 · Las opciones</span>
+    <h2>Sus opciones de inversión, ordenadas de más segura a moderadamente segura</h2>
+    <p class="lead">Aquí están seis opciones reales con paso a paso operativo. La pregunta no es "cuál es mejor" sino "cuál se acomoda a su perfil." Pueden combinar varias.</p>
+
+    <div class="protective-box">
+      <h4>🇵🇷 Importante para residentes de Puerto Rico</h4>
+      <ul>
+        <li>Las <strong>IRAs en PR</strong> están reguladas por Hacienda, solo se abren en instituciones autorizadas en PR (Banco Popular, COSVI, X-Square Capital).</li>
+        <li>Pueden abrir <strong>cuentas de brokerage normal</strong> en Fidelity o Vanguard sin problemas. El tratamiento contributivo es distinto al de EE.UU. — sus ganancias se reportan a Hacienda PR.</li>
+        <li>Las cuentas de banco como CDs y high-yield savings en bancos de EE.UU. (Marcus, Ally) están disponibles para residentes de PR y aseguradas por FDIC.</li>
+        <li>Para Diego: <strong>UTMA/UGMA</strong> (cuentas custodiales) y <strong>529 plans</strong> de otros estados están disponibles para residentes de PR.</li>
+      </ul>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>🏦 1. Cuenta de Ahorros de Alto Rendimiento</h4>
+        <p class="subtitle">El nivel más simple y seguro. Punto de partida ideal.</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">3.5% – 4.5%</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Cero (FDIC)</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Total</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐ Mínimo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Cuenta de ahorros en bancos digitales con tasas mucho más altas que bancos tradicionales. Asegurada por FDIC hasta $250K.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Cero riesgo de pérdida</li><li>Acceso instantáneo</li><li>Apertura 100% online</li><li>Sin compromiso de tiempo</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Rendimiento modesto</li><li>Tasa puede bajar</li><li>Inflación puede comerse parte</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrirla — paso a paso</div>
+          <ol>
+            <li>Vayan a <a href="https://www.marcus.com/us/en/savings/high-yield-savings" target="_blank">Marcus by Goldman Sachs</a> o <a href="https://www.ally.com/bank/online-savings-account/" target="_blank">Ally Bank</a></li>
+            <li>Click "Open Account"</li>
+            <li>Completen formulario (nombre, dirección, SSN, fecha de nacimiento)</li>
+            <li>Conecten su cuenta de banco actual (necesitan rutas y número)</li>
+            <li>Hagan transferencia inicial (puede ser $1)</li>
+            <li>Configuren transferencia automática mensual</li>
+          </ol>
+          <span class="effort">⏱ 15 minutos · Esfuerzo muy bajo</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Si Luis quiere absoluta seguridad y liquidez total. <strong>Recomendado como base:</strong> aquí debería vivir su fondo de emergencia (3-6 meses de gastos). Si no tienen fondo de emergencia todavía, este es el primer paso antes de cualquier otra inversión.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>📜 2. Certificados de Depósito (CD)</h4>
+        <p class="subtitle">Tasa garantizada por contrato</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">3.5% – 4.5%</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Cero (FDIC)</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Bloqueada por plazo</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐ Mínimo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Le prestan al banco/cooperativa por plazo fijo (3 meses a 5 años) a cambio de tasa garantizada. <strong>La tasa que firman es la que reciben</strong> — sin sorpresas.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Tasa 100% garantizada</li><li>FDIC/NCUA hasta $250K</li><li>Nada que monitorear</li><li>Disponible local en PR</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Dinero bloqueado por plazo</li><li>Penalidad si retiran antes</li><li>Si tasas suben, pierden oportunidad</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrir uno — paso a paso</div>
+          <ol>
+            <li><strong>Online:</strong> CD en <a href="https://www.marcus.com/us/en/savings/high-yield-cd" target="_blank">Marcus</a> o <a href="https://www.ally.com/bank/cd-rates/" target="_blank">Ally Bank</a></li>
+            <li><strong>Local en PR:</strong> Visiten Banco Popular, Oriental, FirstBank, COOPACA, COSVI, COOPAN</li>
+            <li>Pidan tasas para CDs de 6, 12, y 24 meses (compárenlas)</li>
+            <li>Decidan plazo (recomendación: empezar con 12 meses)</li>
+            <li>Firmen y depositen</li>
+          </ol>
+          <span class="effort">⏱ 30-60 minutos · Esfuerzo muy bajo</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Para dinero que <strong>saben no necesitarán por un período definido</strong> (1-3 años). <strong>Recomendación:</strong> hagan una "escalera" — tres CDs ($1,000 c/u) con plazos de 6, 12, y 24 meses. Cada vez que uno vence, lo renuevan al plazo más largo.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>🇺🇸 3. Bonos del Tesoro de EE.UU. (Treasury Bonds & I-Bonds)</h4>
+        <p class="subtitle">Los activos más seguros del mundo financiero</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">4% – 4.5%</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Mínimo</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Variable</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐ Bajo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Préstamos al gobierno federal de EE.UU. Los <strong>I-Bonds</strong> ajustan rendimiento automáticamente con la inflación.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Respaldados por gobierno</li><li>I-Bonds protegen contra inflación</li><li>Sin comisiones</li><li>Desde $25</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>I-Bonds: límite $10K/año por persona</li><li>I-Bonds: bloqueados 1 año</li><li>TreasuryDirect es básica</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo comprarlos — paso a paso</div>
+          <ol>
+            <li>Vayan a <a href="https://www.treasurydirect.gov" target="_blank">TreasuryDirect.gov</a></li>
+            <li>Click "Open an Account" → "Individual"</li>
+            <li>Completen formulario con SSN e info bancaria</li>
+            <li>Verificación de identidad (1-3 días)</li>
+            <li>Una vez aprobados, click "BuyDirect" para I-Bonds o Treasury Bills</li>
+          </ol>
+          <p style="font-size: 13px; margin-top: 10px; color: var(--text-muted);"><strong>Alternativa:</strong> Si abren cuenta en Fidelity o Vanguard, pueden comprar Treasury bonds desde ahí.</p>
+          <span class="effort">⏱ 30 min + 1-3 días verificación</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Si quieren <strong>protección contra inflación</strong>. <strong>Recomendación:</strong> consideren $5,000 cada uno (Luis y Stefanie) en I-Bonds una vez al año.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>📈 4. Cuenta de Brokerage con Index Funds</h4>
+        <p class="subtitle">La forma más eficiente de hacer crecer dinero a largo plazo (10+ años)</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">5% – 8% real</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Variable</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Total</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐ Bajo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Aquí entran los <strong>index funds</strong>. Pueden elegir nivel de riesgo. La sección 6 compara Fidelity vs. Vanguard con 3 fondos para cada perfil.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Crecimiento muy superior largo plazo</li><li>Costos casi cero (0.00-0.05%)</li><li>Total liquidez</li><li>Eligen nivel de riesgo</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Valor fluctúa día a día</li><li>Requiere disciplina emocional</li><li>Mejor para 10+ años</li></ul></div>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Para crecimiento real a largo plazo (retiro). Vean la <strong>Parte 6</strong> que compara Fidelity vs. Vanguard con fondos específicos para cada perfil de riesgo.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>🇵🇷 5. Roth IRA en Puerto Rico (con beneficios contributivos)</h4>
+        <p class="subtitle">Cuenta de retiro con ventajas fiscales — específica para residentes de PR</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">Variable</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Según inversiones</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">60+ años</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐ Bajo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Cuenta de inversión con beneficio fiscal: <strong>las ganancias y retiros calificados pueden ser libres de contribución</strong> según Hacienda PR. Aportan dinero ya tributado, lo invierten, al cumplir 60 años retiran libre de impuestos en PR.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Ganancias libres de impuestos al retirar</li><li>Aportaciones (no ganancias) sin penalidad</li><li>Diversifica carga contributiva futura</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Penalidad 10% retiro antes 60 años</li><li>Solo instituciones autorizadas en PR</li><li>Reglas distintas a IRAs federales</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrir una Roth IRA en PR</div>
+          <ol>
+            <li>Investiguen las opciones en PR. Las principales:</li>
+            <li><a href="https://www.popular.com/en/ira/roth/" target="_blank">Banco Popular Roth IRA</a> — la más conocida</li>
+            <li><a href="https://www.balancedira.com/" target="_blank">X-Square Capital / Balanced IRA</a> — opción 100% online</li>
+            <li><a href="https://www.cosvi.com/" target="_blank">COSVI</a> — cooperativa con anualidades</li>
+            <li>Comparen tasas, cargos administrativos, opciones de inversión</li>
+            <li>Aporten hasta $5,000/año por persona (consulten límite actual)</li>
+          </ol>
+          <span class="effort">⏱ 1-2 horas · Esfuerzo medio</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Si quieren <strong>crecimiento + beneficios contributivos</strong> y están comprometidos a no retirar antes de 60. <strong>Recomendación:</strong> X-Square Capital ofrece más flexibilidad y mejor educación financiera que bancos tradicionales.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header">
+        <h4>⚓ 6. Anualidad Fija</h4>
+        <p class="subtitle">Garantía contractual de la aseguradora — distinta del IUL</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">4% – 5.5%</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Bajo</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Limitada</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐⭐ Medio</div></div>
+      </div>
+      <div class="invest-body">
+        <p><strong>Totalmente diferente al IUL.</strong> Rendimiento garantizado por contrato (no atado a índice), sin COI creciente. <em>NO confundir con anualidades indexadas o variables, que tienen complejidades similares al IUL.</em></p>
+        <div class="recommend-callout">
+          <span class="label">⚠ Mi recomendación honesta</span>
+          Para perfiles conservadores, <strong>los CDs y bonos del Tesoro generalmente cumplen el mismo objetivo con menos complejidad y mejor liquidez</strong>. Las anualidades fijas tienen sentido principalmente para personas mayores. Para Luis y Stefanie a sus edades, probablemente no es la primera opción.
+        </div>
+      </div>
+    </div>
+
+    <div class="protective-box">
+      <h4>🎯 Distribución sugerida para perfil conservador (Luis)</h4>
+      <p style="font-size: 14px; padding-left: 0; margin-bottom: 12px;">Distribución específica para los $167 mensuales (después del seguro term life). <strong>Nota:</strong> esta no incluye nada para Diego — eso lo veremos en la Parte 5 con vehículos específicos para él.</p>
+      <div class="stat-row">
+        <div class="stat-item"><div class="num">$60</div><div class="desc">Cuenta alto rendimiento</div></div>
+        <div class="stat-item"><div class="num">$50</div><div class="desc">CD escalonado</div></div>
+        <div class="stat-item"><div class="num">$57</div><div class="desc">Brokerage con index fund</div></div>
+      </div>
+      <p style="font-size: 14px; padding-left: 0; margin-top: 12px;">Esta combinación les da: <strong>liquidez total</strong> (alto rendimiento) + <strong>tasa garantizada</strong> (CDs) + <strong>crecimiento real</strong> (index fund balanceado). Todo respaldado por instituciones reguladas.</p>
+    </div>
+  </div>
+
+  <div class="section" id="parte5">
+    <span class="section-number">Parte 5 · El futuro de Diego</span>
+    <h2>Construir el futuro de Diego — sin desperdiciar dinero en seguro de vida sobre él</h2>
+    <p class="lead">El IUL que les ofrecieron incluye una póliza de $150,000 sobre Diego por $43.50 mensuales. Esto merece una conversación honesta: <strong>el seguro de vida sobre niños sanos es uno de los productos financieros menos beneficiosos que existen</strong>. Hay vehículos de inversión específicos que harán crecer el futuro de Diego mucho más que cualquier póliza de vida.</p>
+
+    <div class="diego-box">
+      <h3>🤔 ¿Por qué NO seguro de vida sobre Diego?</h3>
+      <p>El seguro de vida tiene un propósito muy específico: <strong>reemplazar el ingreso de alguien que es proveedor económico</strong>. Si algo le pasa a Luis (que sostiene parte de la familia), Stefanie y Diego perderían ingreso. Si algo le pasa a Stefanie, igual. Por eso el seguro de vida sobre adultos productivos tiene sentido.</p>
+      <p>Pero <strong>Diego no es proveedor económico</strong>. Si algo le pasara (Dios no lo quiera), no habría pérdida de ingreso. Lo único que justificaría una pequeña póliza serían los gastos finales (funeral, etc.), que típicamente cuestan $5,000-$15,000 — no $150,000.</p>
+      <div class="highlight-num">
+        <strong>Comparemos:</strong> $43.50/mes durante 18 años en una póliza de Diego = <strong>$9,396 pagados</strong>, con valor de efectivo casi cero al final del periodo.<br><br>
+        Esos mismos $43.50/mes invertidos en un fondo balanceado durante 18 años (al 7% promedio histórico) = <strong>~$18,500 disponibles para Diego</strong> a sus 18 años. <strong>El doble de dinero, accesible para él.</strong>
+      </div>
+    </div>
+
+    <h3>Cuatro vehículos de inversión específicamente diseñados para Diego</h3>
+
+    <div class="invest-option">
+      <div class="invest-header" style="background: linear-gradient(135deg, #fef8f3 0%, white 100%);">
+        <h4>👶 A. Cuenta UTMA/UGMA (Custodial Account)</h4>
+        <p class="subtitle">Cuenta de inversión a nombre del menor, manejada por los padres hasta su mayoría de edad</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">5% – 8%</div></div>
+        <div class="meta-pill"><div class="meta-label">Restricciones</div><div class="meta-value">Mínimas</div></div>
+        <div class="meta-pill"><div class="meta-label">Uso</div><div class="meta-value">Cualquier cosa</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐ Bajo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Una cuenta de inversión a nombre de Diego (con su SSN), pero controlada por los padres como "custodios" hasta que él alcance mayoría de edad (18-21 según el estado). El dinero es de Diego desde el día uno, pero ustedes deciden cómo se invierte. Sin límites de aportación.</p>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Sin límites de aportación</li><li>El dinero puede usarse para CUALQUIER cosa que beneficie a Diego (no solo educación)</li><li>Crecimiento de mercado a largo plazo</li><li>Apertura simple y gratis online</li><li>Pueden invertir en cualquier index fund o ETF</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Al cumplir 18-21, Diego tiene control TOTAL del dinero</li><li>Puede afectar elegibilidad de ayuda financiera universitaria</li><li>Transferencia es irrevocable</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrirla — paso a paso</div>
+          <ol>
+            <li><strong>Opción Fidelity:</strong> Vayan a <a href="https://www.fidelity.com/open-account/custodial-account" target="_blank">Fidelity Custodial Account</a></li>
+            <li><strong>Opción Vanguard:</strong> Vayan a <a href="https://investor.vanguard.com/accounts-plans/ugma-utma" target="_blank">Vanguard UGMA/UTMA</a></li>
+            <li>Click "Open an Account" → "UGMA/UTMA"</li>
+            <li>Completen información de Luis o Stefanie como custodio + información de Diego como beneficiario (necesitan SSN de Diego)</li>
+            <li>Conecten cuenta bancaria para fondear</li>
+            <li>Una vez fondeada, compren un index fund (ver Parte 6 para opciones)</li>
+            <li>Configuren transferencia automática mensual</li>
+          </ol>
+          <span class="effort">⏱ 30-45 minutos · Una vez en su vida</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Si quieren <strong>flexibilidad total</strong> sobre cómo se usa el dinero. Diego puede usarlo para universidad, comprar carro, dar entrada de casa, empezar negocio, etc. <strong>Mi recomendación:</strong> abran UTMA en Fidelity o Vanguard, aporten $40-50/mes, e inviertan en un fondo balanceado o S&amp;P 500 según horizonte.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header" style="background: linear-gradient(135deg, #fef8f3 0%, white 100%);">
+        <h4>🎓 B. Plan 529 (College Savings Plan)</h4>
+        <p class="subtitle">Cuenta específica para educación con beneficios fiscales</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">5% – 8%</div></div>
+        <div class="meta-pill"><div class="meta-label">Beneficios</div><div class="meta-value">Fiscales</div></div>
+        <div class="meta-pill"><div class="meta-label">Uso</div><div class="meta-value">Solo educación</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐ Bajo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Cuenta de inversión específicamente diseñada para gastos educativos, con <strong>crecimiento libre de impuestos federales</strong> si el dinero se usa para educación. Incluye universidad, K-12 hasta $10K/año, libros, alojamiento, computadoras, e incluso pago de préstamos estudiantiles.</p>
+
+        <div class="protective-box" style="margin: 14px 0;">
+          <h4 style="font-size: 14px; margin: 0 0 6px 0;">🇵🇷 Importante: Puerto Rico no tiene 529 propio</h4>
+          <ul>
+            <li>PR no ofrece su propio 529 plan, pero <strong>residentes de PR pueden abrir un 529 de cualquier estado</strong> (no requieren residencia)</li>
+            <li>Los más recomendados nacionalmente: <strong>Vanguard 529 (administrado por Nevada)</strong>, Utah my529, New York's 529</li>
+            <li>Banco Popular ofrece <strong>ECA (Education Contribution Account)</strong> — alternativa local específica para PR, regulada por Hacienda</li>
+            <li>El tratamiento fiscal en PR puede diferir; consulten con asesor</li>
+          </ul>
+        </div>
+
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Crecimiento 100% libre de impuestos federales</li><li>Hasta $35K convertibles a Roth IRA si no se usan (nueva regla)</li><li>Pueden cambiar beneficiario (otro hijo, sobrino, ustedes mismos)</li><li>Padres mantienen control total</li><li>Mejor tratamiento en cálculo de ayuda financiera</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Si se usa para algo que NO sea educación, hay penalidad 10% + impuestos</li><li>Opciones de inversión limitadas al plan</li><li>Tratamiento fiscal en PR es complejo</li></ul></div>
+        </div>
+
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrir un 529 — paso a paso</div>
+          <ol>
+            <li><strong>Opción nacional (recomendada):</strong> Vayan a <a href="https://investor.vanguard.com/accounts-plans/529-plans" target="_blank">Vanguard 529 Plan</a></li>
+            <li><strong>Opción Fidelity:</strong> <a href="https://www.fidelity.com/529-plans/overview" target="_blank">Fidelity 529 Plans</a></li>
+            <li><strong>Opción local PR:</strong> <a href="https://www.popular.com/en/ira/educational-contribution-account/" target="_blank">Banco Popular ECA</a></li>
+            <li>Comparen las opciones en <a href="https://www.savingforcollege.com/529-plans/puerto-rico" target="_blank">SavingForCollege.com</a></li>
+            <li>Click "Open Account," seleccionen Diego como beneficiario</li>
+            <li>Provean SSN de Diego y datos de los padres</li>
+            <li>Inviertan en age-based portfolio (se vuelve conservador automáticamente conforme Diego se acerca a universidad)</li>
+            <li>Configuren transferencia automática mensual</li>
+          </ol>
+          <span class="effort">⏱ 45 minutos · Una vez en su vida</span>
+        </div>
+
+        <div class="recommend-callout">
+          <span class="label">✓ Cuándo es ideal</span>
+          Si están <strong>seguros de que Diego va a la universidad</strong> (o si eventualmente lo usan ustedes para educación continua). <strong>Mi recomendación:</strong> Vanguard 529 con age-based portfolio. Aporten $40-50/mes. Si Diego no usa todo, pueden cambiar beneficiario o convertir hasta $35K a Roth IRA para él.
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header" style="background: linear-gradient(135deg, #fef8f3 0%, white 100%);">
+        <h4>🚀 C. Roth IRA Custodial (cuando Diego tenga ingresos)</h4>
+        <p class="subtitle">El vehículo más poderoso para construir riqueza a largo plazo</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">7% – 10% real</div></div>
+        <div class="meta-pill"><div class="meta-label">Beneficio</div><div class="meta-value">Libre impuestos</div></div>
+        <div class="meta-pill"><div class="meta-label">Requisito</div><div class="meta-value">Ingresos del menor</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐⭐⭐ Medio</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Esta es la opción <strong>más poderosa que existe</strong> para construir riqueza generacional, pero requiere que Diego tenga ingresos. Si cuando tenga 14-15 años trabaja en algo (cuidando perros, ayudando en negocio familiar, etc.), pueden abrirle una Roth IRA Custodial. <strong>El dinero crece libre de impuestos para SIEMPRE.</strong></p>
+        <div class="highlight-num" style="background: var(--teal-soft); border-left-color: var(--teal);">
+          <strong>El poder del tiempo:</strong> Si Diego aporta $3,000/año desde los 15 hasta los 19 años (5 años, $15,000 totales), y eso crece al 8% hasta los 65 años, tendría aproximadamente <strong>$700,000 libres de impuestos</strong> al jubilarse. Sin aportar un centavo más después de los 19 años. Eso es el poder del interés compuesto cuando empieza temprano.
+        </div>
+        <div class="pros-cons-mini">
+          <div class="pros-mini"><div class="title">Pros</div><ul><li>Crecimiento libre de impuestos federales para siempre</li><li>Pueden retirar aportaciones (no ganancias) sin penalidad</li><li>Enseña a Diego sobre inversión desde joven</li><li>Construye crédito de Seguro Social</li></ul></div>
+          <div class="cons-mini"><div class="title">Contras</div><ul><li>Diego debe tener ingresos documentados</li><li>Solo aporta hasta lo que gana (máx $7K/año)</li><li>No es para AHORA (Diego es muy pequeño)</li></ul></div>
+        </div>
+        <div class="howto-box">
+          <div class="howto-title">🛠 Cómo abrirla cuando llegue el momento</div>
+          <ol>
+            <li>Esperen a que Diego tenga ingresos legítimos (probablemente 13-15 años)</li>
+            <li>Documenten esos ingresos (W-2, 1099, o registro de pagos)</li>
+            <li>Vayan a <a href="https://www.fidelity.com/retirement-ira/roth-ira-kids" target="_blank">Fidelity Roth IRA for Kids</a> o <a href="https://investor.vanguard.com/accounts-plans/iras" target="_blank">Vanguard</a></li>
+            <li>Abran como custodial (controlada por padres hasta los 18)</li>
+            <li>Aporten hasta lo que Diego ganó (máximo $7,000/año actualmente)</li>
+            <li>Inviertan en index fund agresivo (Diego tiene 50+ años de horizonte)</li>
+          </ol>
+          <span class="effort">⏱ Para más adelante</span>
+        </div>
+        <div class="recommend-callout">
+          <span class="label">✓ Plan a futuro</span>
+          Por ahora Diego es muy pequeño, pero <strong>pongan esto en su radar</strong>. Cuando tenga edad de trabajar, sería el regalo financiero más poderoso que pueden darle. Inclusive pueden "matchear" sus ahorros (él gana $1,000 trabajando, ustedes aportan $1,000 más a su Roth IRA).
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-option">
+      <div class="invest-header" style="background: linear-gradient(135deg, #fef8f3 0%, white 100%);">
+        <h4>🐷 D. Cuenta de ahorros para Diego (más simple)</h4>
+        <p class="subtitle">Para metas a corto plazo o si quieren mantener todo simple</p>
+      </div>
+      <div class="invest-meta">
+        <div class="meta-pill"><div class="meta-label">Rendimiento</div><div class="meta-value">3% – 4%</div></div>
+        <div class="meta-pill"><div class="meta-label">Riesgo</div><div class="meta-value">Cero</div></div>
+        <div class="meta-pill"><div class="meta-label">Liquidez</div><div class="meta-value">Total</div></div>
+        <div class="meta-pill"><div class="meta-label">Esfuerzo</div><div class="meta-value">⭐ Mínimo</div></div>
+      </div>
+      <div class="invest-body">
+        <p>Si todo lo anterior se siente complicado, una opción simple: abrir una <strong>cuenta de alto rendimiento dedicada a Diego</strong> (a su nombre o a nombre de los padres) y aportar mensualmente. No tiene crecimiento de mercado, pero es 100% segura y siempre disponible para él.</p>
+        <p>Bancos como <a href="https://www.allyfinancial.com/" target="_blank">Ally Bank</a> permiten abrir múltiples "buckets" dentro de una cuenta para metas específicas. Pueden tener uno llamado "Diego — Educación" o "Diego — Futuro."</p>
+      </div>
+    </div>
+
+    <h3>Mi recomendación específica para el dinero de Diego</h3>
+
+    <div class="protective-box">
+      <h4>🎯 Cómo distribuir los $43.50 que iban al IUL de Diego</h4>
+      <p style="font-size: 14px; padding-left: 0; margin-bottom: 12px;">En vez de gastarlos en una póliza de vida innecesaria, sugiero esta distribución:</p>
+      <ul>
+        <li><strong>$25/mes en un 529 plan</strong> (Vanguard 529 o ECA Banco Popular) — para educación</li>
+        <li><strong>$15/mes en una cuenta UTMA</strong> (Fidelity o Vanguard) — para flexibilidad total</li>
+        <li><strong>$3.50/mes en cuenta de alto rendimiento de Diego</strong> — para liquidez</li>
+      </ul>
+      <p style="font-size: 14px; padding-left: 0; margin-top: 12px;"><strong>Resultado proyectado a los 18 años de Diego (al 6-7% promedio):</strong></p>
+      <div class="stat-row">
+        <div class="stat-item"><div class="num">~$10,400</div><div class="desc">529 (educación)</div></div>
+        <div class="stat-item"><div class="num">~$6,200</div><div class="desc">UTMA (flexible)</div></div>
+        <div class="stat-item"><div class="num">~$1,000</div><div class="desc">Ahorros</div></div>
+      </div>
+      <p style="font-size: 14px; padding-left: 0; margin-top: 12px;">Total aproximado: <strong>$17,600 disponibles para Diego a los 18 años</strong>. Comparado con ~$0 en valor de efectivo si hubieran pagado el IUL los mismos 18 años. <strong>La diferencia es el futuro de Diego.</strong></p>
+    </div>
+  </div>
+
+  <div class="section" id="parte6">
+    <span class="section-number">Parte 6 · Las plataformas</span>
+    <h2>Fidelity vs. Vanguard: ¿cuál escoger?</h2>
+    <p class="lead">Estas son las dos plataformas más respetadas y probadas en la industria. Ambas son excelentes; la elección depende de qué les gusta más. Aquí están comparadas, y para cada una doy <strong>3 fondos específicos en cada categoría</strong> (conservador, balanceado, agresivo).</p>
+
+    <h3>Comparación lado a lado</h3>
+
+    <div class="platform-grid">
+      <div class="platform-card fidelity">
+        <h4>💚 Fidelity</h4>
+        <p class="platform-tagline">"La más amigable para principiantes"</p>
+        <div class="pros-cons-mini" style="margin-top: 14px;">
+          <div class="pros-mini"><div class="title">Fortalezas</div><ul><li>Sitio web y app más modernos</li><li>Excelente servicio al cliente 24/7 en español</li><li>Fondos ZERO con 0.00% expense ratio</li><li>Sin mínimo, sin fees</li><li>Mejor para nuevos inversionistas</li></ul></div>
+          <div class="cons-mini"><div class="title">Limitaciones</div><ul><li>Más promociones de productos propios</li><li>Algunas ETFs cobran comisión</li></ul></div>
+        </div>
+        <p style="font-size: 13px; margin-top: 10px;"><strong>Enlace:</strong> <a href="https://www.fidelity.com/open-account/cash-management-account" target="_blank">Abrir cuenta en Fidelity</a></p>
+      </div>
+
+      <div class="platform-card vanguard">
+        <h4>❤ Vanguard</h4>
+        <p class="platform-tagline">"El padre del index fund — más institucional"</p>
+        <div class="pros-cons-mini" style="margin-top: 14px;">
+          <div class="pros-mini"><div class="title">Fortalezas</div><ul><li>Inventaron el index fund moderno</li><li>Filosofía de bajo costo desde 1975</li><li>Compañía mutualista (dueños = clientes)</li><li>Fondos legendarios con décadas de historial</li><li>Reputación impecable</li></ul></div>
+          <div class="cons-mini"><div class="title">Limitaciones</div><ul><li>Sitio web menos moderno</li><li>Algunos fondos tienen mínimo $1,000-$3,000</li><li>Servicio al cliente menos accesible</li></ul></div>
+        </div>
+        <p style="font-size: 13px; margin-top: 10px;"><strong>Enlace:</strong> <a href="https://investor.vanguard.com/accounts-plans" target="_blank">Abrir cuenta en Vanguard</a></p>
+      </div>
+    </div>
+
+    <div class="recommend-callout">
+      <span class="label">💡 Mi recomendación honesta</span>
+      <strong>Para Luis y Stefanie como principiantes:</strong> empiecen con <strong>Fidelity</strong>. La interfaz es más amigable, el servicio al cliente es mejor, y los fondos ZERO no tienen ningún costo. Si después de un año quieren probar Vanguard, pueden hacerlo. Pero no necesitan tener cuenta en ambas. <strong>Cualquiera de las dos es excelente</strong> — más importante es empezar que ser perfeccionista sobre cuál escoger.
+    </div>
+
+    <h3>3 fondos específicos por categoría — para cada plataforma</h3>
+    <p>Aquí están los fondos recomendados según su perfil de riesgo. Cada categoría tiene 3 opciones para cada plataforma. Si están empezando, escojan UNO solo de la categoría que les corresponda.</p>
+
+    <h3 style="color: var(--teal-dark); margin-top: 28px;">🟢 PERFIL CONSERVADOR (recomendado para Luis)</h3>
+    <p style="font-size: 14px; color: var(--text-muted);">Estos fondos tienen menor crecimiento pero menor volatilidad. Ideal si quieren dormir tranquilos viendo el mercado.</p>
+
+    <div class="platform-grid">
+      <div class="platform-card fidelity">
+        <h4>💚 En Fidelity</h4>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 1 · Más conservador</div><span class="ticker">FXNAX</span><span class="fund-name">Fidelity U.S. Bond Index Fund — 100% bonos. Crecimiento estable.</span></div>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 2 · Balance conservador</div><span class="ticker">FBALX</span><span class="fund-name">Fidelity Balanced Fund — ~60% acciones, 40% bonos. Equilibrio probado.</span></div>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 3 · Income-focused</div><span class="ticker">FIKFX</span><span class="fund-name">Fidelity Freedom Index Income Fund — Conservador, pago de ingresos.</span></div>
+      </div>
+      <div class="platform-card vanguard">
+        <h4>❤ En Vanguard</h4>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 1 · Bonos totales</div><span class="ticker">VBTLX</span><span class="fund-name">Vanguard Total Bond Market — Bonos diversificados. Estable, defensivo.</span></div>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 2 · Income clásico</div><span class="ticker">VWINX</span><span class="fund-name">Vanguard Wellesley Income — ~40% acciones, 60% bonos. Legendario, 50 años de historial.</span></div>
+        <div class="fund-tier conservative"><div class="tier-label">Opción 3 · LifeStrategy Conservative</div><span class="ticker">VSCGX</span><span class="fund-name">Vanguard LifeStrategy Conservative Growth — 40% acciones, 60% bonos.</span></div>
+      </div>
+    </div>
+
+    <h3 style="color: #8a6914; margin-top: 28px;">🟡 PERFIL BALANCEADO</h3>
+    <p style="font-size: 14px; color: var(--text-muted);">Equilibrio entre crecimiento y estabilidad. Buena opción si están dispuestos a ver fluctuaciones moderadas.</p>
+
+    <div class="platform-grid">
+      <div class="platform-card fidelity">
+        <h4>💚 En Fidelity</h4>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 1 · Target-date (más fácil)</div><span class="ticker">FDKLX</span><span class="fund-name">Fidelity Freedom Index 2055 — Se ajusta automáticamente con el tiempo.</span></div>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 2 · Three-fund tradicional</div><span class="ticker">FZROX + FZILX + FXNAX</span><span class="fund-name">70% USA + 20% internacional + 10% bonos. Clásico balanceado.</span></div>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 3 · Asset Manager 60%</div><span class="ticker">FSANX</span><span class="fund-name">Fidelity Asset Manager 60% — 60/40 administrado activamente.</span></div>
+      </div>
+      <div class="platform-card vanguard">
+        <h4>❤ En Vanguard</h4>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 1 · Target-date (más fácil)</div><span class="ticker">VFFVX</span><span class="fund-name">Vanguard Target Retirement 2055 — Auto-ajustable, simple.</span></div>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 2 · LifeStrategy Moderate</div><span class="ticker">VSMGX</span><span class="fund-name">Vanguard LifeStrategy Moderate Growth — 60% acciones, 40% bonos.</span></div>
+        <div class="fund-tier balanced"><div class="tier-label">Opción 3 · Three-fund tradicional</div><span class="ticker">VTSAX + VTIAX + VBTLX</span><span class="fund-name">70% USA + 20% internacional + 10% bonos. Receta Boglehead clásica.</span></div>
+      </div>
+    </div>
+
+    <h3 style="color: #b54a26; margin-top: 28px;">🟠 PERFIL AGRESIVO</h3>
+    <p style="font-size: 14px; color: var(--text-muted);">Mayor crecimiento histórico, mayor volatilidad. Mejor para Diego (50+ años de horizonte) o para una porción pequeña de su portafolio.</p>
+
+    <div class="platform-grid">
+      <div class="platform-card fidelity">
+        <h4>💚 En Fidelity</h4>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 1 · S&amp;P 500 puro</div><span class="ticker">FXAIX</span><span class="fund-name">Fidelity 500 Index — 500 empresas más grandes de EE.UU.</span></div>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 2 · Mercado total USA</div><span class="ticker">FZROX</span><span class="fund-name">Fidelity ZERO Total Market — 0.00% expense ratio. Todo el mercado USA.</span></div>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 3 · Internacional</div><span class="ticker">FZILX</span><span class="fund-name">Fidelity ZERO International Index — Diversificación global.</span></div>
+      </div>
+      <div class="platform-card vanguard">
+        <h4>❤ En Vanguard</h4>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 1 · S&amp;P 500 puro</div><span class="ticker">VFIAX</span><span class="fund-name">Vanguard 500 Index — El index fund original, 50 años de historial.</span></div>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 2 · Mercado total USA</div><span class="ticker">VTSAX</span><span class="fund-name">Vanguard Total Stock Market — Todo el mercado USA. Recomendación clásica de Bogleheads.</span></div>
+        <div class="fund-tier aggressive"><div class="tier-label">Opción 3 · Internacional</div><span class="ticker">VTIAX</span><span class="fund-name">Vanguard Total International — Acciones fuera de EE.UU.</span></div>
+      </div>
+    </div>
+
+    <div class="recommend-callout" style="margin-top: 24px;">
+      <span class="label">🎯 Mi recomendación específica</span>
+      <strong>Para empezar simple:</strong> Si abren Fidelity, escojan <strong>FBALX</strong> (conservador balanceado) o <strong>FDKLX</strong> (target-date que se ajusta solo). Si abren Vanguard, escojan <strong>VWINX</strong> (Wellesley, conservador) o <strong>VFFVX</strong> (target-date 2055).<br><br>
+      <strong>Para Diego (UTMA o 529):</strong> Como tiene 50+ años de horizonte, pueden ir más agresivos. <strong>FXAIX</strong> o <strong>VTSAX</strong> son excelentes.<br><br>
+      <strong>Lo más importante:</strong> escojan UN solo fondo y mantengan disciplina. No intenten "diversificar" combinando 5 fondos — los fondos balanceados ya están diversificados internamente.
+    </div>
+  </div>
+
+  <div class="section" id="parte7">
+    <span class="section-number">Parte 7 · Set-and-forget</span>
+    <h2>¿Cómo se hace todo esto sin que consuma tiempo?</h2>
+    <p class="lead">Ustedes son una familia ocupada. La respuesta corta: <strong>"set it and forget it"</strong> — configurar todo una vez y olvidarse.</p>
+
+    <div class="analogy-box">
+      <div class="label"><span class="emoji">🌱</span> La analogía del árbol</div>
+      <p>Invertir bien se parece más a sembrar un árbol que a cuidar un jardín. Un jardín requiere atención semanal. Un árbol bien plantado solo necesita que lo dejen crecer. Lo único que ustedes hacen es aportar agua (dinero) regularmente. El tiempo hace el resto.</p>
+    </div>
+
+    <h3>Configuración inicial: 4-5 horas distribuidas en 1-2 semanas</h3>
+
+    <div class="howto-box">
+      <div class="howto-title">⚙ Lo único que requiere su tiempo activo</div>
+      <ol>
+        <li><strong>Día 1 — domingo en la mañana (1.5 horas):</strong> Abrir cuenta de alto rendimiento + transferir $1,000</li>
+        <li><strong>Día 2 — domingo en la tarde (1.5 horas):</strong> Abrir cuenta de brokerage en Fidelity o Vanguard + escoger UN fondo</li>
+        <li><strong>Día 3 — una noche durante la semana (45 min):</strong> Abrir UTMA o 529 para Diego</li>
+        <li><strong>Día 4 — sábado en la noche (30 min):</strong> Configurar transferencias automáticas mensuales</li>
+        <li><strong>Cotizar term life — una noche durante la semana (30 min)</strong></li>
+      </ol>
+      <span class="effort">Total: 4-5 horas, distribuidas a su conveniencia</span>
+    </div>
+
+    <h3>Después de la configuración:</h3>
+    <div class="stat-row">
+      <div class="stat-item"><div class="num">0 min</div><div class="desc">por semana</div></div>
+      <div class="stat-item"><div class="num">15 min</div><div class="desc">por mes (revisar)</div></div>
+      <div class="stat-item"><div class="num">2 horas</div><div class="desc">por año</div></div>
+    </div>
+
+    <p>Total: <strong>menos de 5 horas al año</strong> de mantenimiento. Comparado con monitorear un IUL (que requiere revisión anual obligatoria), esto es mucho menos.</p>
+
+    <h3>Los 4 principios "set-and-forget"</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card"><div class="icon">🤖</div><h4>1. Automaticen TODO</h4><p>Transferencias automáticas el día 1 o 15. Inversión automática al fondo elegido. Nunca tienen que recordar nada.</p></div>
+      <div class="concept-card"><div class="icon">🎯</div><h4>2. Un solo fondo por cuenta</h4><p>No traten de "diversificar" con 10 fondos. Un fondo balanceado ya está diversificado dentro de sí. Simplicidad gana.</p></div>
+      <div class="concept-card"><div class="icon">📵</div><h4>3. NO miren las cuentas todos los días</h4><p>Una vez al mes es suficiente. Ver fluctuaciones diarias causa ansiedad y malas decisiones.</p></div>
+      <div class="concept-card"><div class="icon">📅</div><h4>4. Revisión anual de 2 horas</h4><p>Una vez al año (digamos enero), siéntense 2 horas a revisar. Eso es todo el trabajo activo.</p></div>
+    </div>
+
+    <div class="recommend-callout" style="margin-top: 24px;">
+      <span class="label">💡 Investigación científica</span>
+      Estudios de economía conductual (Thaler &amp; Benartzi) demostraron que personas que automatizan aportaciones <strong>terminan ahorrando 3-4 veces más</strong> que quienes lo hacen manualmente. La automatización elimina la disciplina requerida.
+    </div>
+  </div>
+
+  <div class="section" id="parte8">
+    <span class="section-number">Parte 8 · La pregunta importante</span>
+    <h2>Si hay opciones mejores, ¿por qué Héctor les ofreció el IUL?</h2>
+
+    <div class="analogy-box">
+      <div class="label"><span class="emoji">🚗</span> Una analogía justa</div>
+      <p>Es como ir a un concesionario de Toyota. El vendedor es buena persona, pero <strong>no les va a recomendar un Honda</strong> aunque sea mejor. No porque sea deshonesto, sino porque su trabajo es vender Toyotas.</p>
+    </div>
+
+    <p>Héctor es un broker de seguros:</p>
+    <ul>
+      <li>Su salario depende de comisiones por vender pólizas</li>
+      <li>Pólizas como el IUL pagan comisiones muy altas (50-100% de primas año 1)</li>
+      <li>Term Life paga comisiones mucho menores</li>
+      <li>CDs, I-Bonds, cuentas Fidelity <strong>no le pagan comisión a nadie</strong></li>
+    </ul>
+
+    <p>La regla de oro: <strong>nunca tomes consejo de alguien cuyo ingreso depende de la decisión que vas a tomar.</strong></p>
+
+    <div class="protective-box">
+      <h4>⚠ Banderas amarillas</h4>
+      <ul>
+        <li>Presión para firmar "antes de que cambien las tasas"</li>
+        <li>Descuentos o regalos por firmar pronto</li>
+        <li>Evita responder por escrito sobre comisiones</li>
+        <li>Frases como "exclusivo" o "para personas selectas"</li>
+        <li>Insistencia en visitas en casa repetidas</li>
+        <li>Frases como "garantizado libre de impuestos" sin letra pequeña</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="parte9">
+    <span class="section-number">Parte 9 · El plan</span>
+    <h2>Plan de 4 semanas con enlaces directos</h2>
+
+    <h3 style="color: var(--teal); margin-top: 24px;">Semana 1: Pausa y cotización</h3>
+    <div class="decision-step"><div class="step-num">1</div><div class="step-content"><h4>No firmen nada con Héctor</h4><p>"Gracias por la propuesta. Necesitamos un par de semanas para revisarla en familia."</p><span class="step-time">⏱ 5 minutos</span></div></div>
+    <div class="decision-step"><div class="step-num">2</div><div class="step-content"><h4>Cotizar term life online</h4><p>Vayan a <a href="https://havenlife.com" target="_blank">Haven Life</a> o <a href="https://ladderlife.com" target="_blank">Ladder Life</a>. Coticen $1M para Luis y $750K para Stefanie por 30 años.</p><span class="step-time">⏱ 30 min por persona</span></div></div>
+
+    <h3 style="color: var(--teal); margin-top: 24px;">Semana 2: Configurar las cuentas básicas</h3>
+    <div class="decision-step"><div class="step-num">3</div><div class="step-content"><h4>Cuenta de alto rendimiento</h4><p>Vayan a <a href="https://www.marcus.com/us/en/savings/high-yield-savings" target="_blank">Marcus by Goldman Sachs</a>. Apertura online, gratis, sin mínimo.</p><span class="step-time">⏱ 15 minutos</span></div></div>
+    <div class="decision-step"><div class="step-num">4</div><div class="step-content"><h4>Cuenta de brokerage</h4><p>Escojan: <a href="https://www.fidelity.com/open-account/cash-management-account" target="_blank">Fidelity (recomendado para principiantes)</a> o <a href="https://investor.vanguard.com/accounts-plans" target="_blank">Vanguard (institucional clásico)</a>. Seleccionen "Brokerage Account."</p><span class="step-time">⏱ 30-45 minutos</span></div></div>
+
+    <h3 style="color: var(--teal); margin-top: 24px;">Semana 3: Cuentas de Diego + automatización</h3>
+    <div class="decision-step"><div class="step-num">5</div><div class="step-content"><h4>UTMA para Diego</h4><p>Abran cuenta custodial en <a href="https://www.fidelity.com/open-account/custodial-account" target="_blank">Fidelity Custodial</a> o <a href="https://investor.vanguard.com/accounts-plans/ugma-utma" target="_blank">Vanguard UGMA/UTMA</a>. Necesitan SSN de Diego.</p><span class="step-time">⏱ 30 minutos</span></div></div>
+    <div class="decision-step"><div class="step-num">6</div><div class="step-content"><h4>529 para Diego (educación)</h4><p>Vayan a <a href="https://investor.vanguard.com/accounts-plans/529-plans" target="_blank">Vanguard 529</a> o <a href="https://www.popular.com/en/ira/educational-contribution-account/" target="_blank">Banco Popular ECA</a>. Comparen y escojan.</p><span class="step-time">⏱ 45 minutos</span></div></div>
+    <div class="decision-step"><div class="step-num">7</div><div class="step-content"><h4>Configurar transferencias automáticas a TODAS las cuentas</h4><p>Desde su banco principal:<br>• $60/mes a Marcus<br>• $57/mes a brokerage<br>• $25/mes a 529 de Diego<br>• $15/mes a UTMA de Diego<br>• $3.50/mes a ahorros de Diego</p><span class="step-time">⏱ 30 minutos</span></div></div>
+
+    <h3 style="color: var(--teal); margin-top: 24px;">Semana 4: Cerrar el ciclo</h3>
+    <div class="decision-step"><div class="step-num">8</div><div class="step-content"><h4>Activar term life</h4><p>Escojan la mejor cotización del paso 2. Completen aplicación. Posible examen médico breve.</p><span class="step-time">⏱ 1 hora + 2-4 semanas procesamiento</span></div></div>
+    <div class="decision-step"><div class="step-num">9</div><div class="step-content"><h4>Mensaje cordial a Héctor</h4><p>Ver Parte 10 abajo.</p><span class="step-time">⏱ 5 minutos</span></div></div>
+
+    <p style="margin-top: 24px; font-size: 15px; padding: 16px; background: var(--teal-soft); border-radius: 10px;"><strong>Tiempo total invertido en 4 semanas:</strong> aproximadamente 6-7 horas. Después de eso, todo funciona automáticamente.</p>
+  </div>
+
+  <div class="section" id="parte10">
+    <span class="section-number">Parte 10 · El mensaje</span>
+    <h2>Qué decirle a Héctor</h2>
+    <div class="message-box">
+      <div class="from">📧 Mensaje sugerido</div>
+      <div class="body">Saludos Héctor,
+
+Muchas gracias por el tiempo que dedicaste a la propuesta y por venir a casa. De verdad apreciamos tu profesionalismo.
+
+Después de revisar nuestras opciones con calma y consultar con personas de confianza, decidimos estructurar nuestra protección y ahorro de manera distinta por ahora. No es nada personal contra el producto ni contra ti — simplemente encontramos un enfoque que se acomoda mejor a nuestra situación específica.
+
+Te deseamos mucho éxito en tu trabajo.
+
+Saludos cordiales,
+Luis y Stefanie</div>
+    </div>
+  </div>
+
+  <div class="section" id="parte11">
+    <span class="section-number">Parte 11 · Para profundizar</span>
+    <h2>Comunidades y educadores para seguir aprendiendo</h2>
+    <p class="lead">Si después de esto les interesa profundizar, aquí hay una selección curada de las mejores fuentes — desde reguladores oficiales hasta educadores que comparten consejos en Instagram, Facebook y YouTube.</p>
+
+    <div class="reddit-section">
+      <h3>🔥 Las mejores comunidades de Reddit</h3>
+      <p>Reddit es donde está la mejor educación financiera práctica gratuita. Recomiendo crear cuenta y dedicar 15 minutos al día a leer durante un mes — aprenderán más que en cualquier curso pagado.</p>
+      <div class="reddit-list">
+        <div class="reddit-item"><a href="https://www.reddit.com/r/personalfinance/" target="_blank" class="sub-name">r/personalfinance</a><p class="sub-desc">El "wiki" tiene la mejor guía gratuita de finanzas personales. Empiecen aquí con el "Prime Directive."</p><p class="sub-members">19 millones de miembros</p></div>
+        <div class="reddit-item"><a href="https://www.reddit.com/r/Bogleheads/" target="_blank" class="sub-name">r/Bogleheads</a><p class="sub-desc">Filosofía de inversión simple, pasiva, de bajo costo. Mi recomendación principal para Luis.</p><p class="sub-members">320K miembros</p></div>
+        <div class="reddit-item"><a href="https://www.reddit.com/r/financialindependence/" target="_blank" class="sub-name">r/financialindependence</a><p class="sub-desc">FIRE movement — independencia financiera. Estrategias avanzadas.</p><p class="sub-members">2.2 millones</p></div>
+        <div class="reddit-item"><a href="https://www.reddit.com/r/MiddleClassFinance/" target="_blank" class="sub-name">r/MiddleClassFinance</a><p class="sub-desc">Comunidad de clase media discutiendo finanzas reales. Sin elitismo.</p><p class="sub-members">300K</p></div>
+        <div class="reddit-item"><a href="https://www.reddit.com/r/Fidelity/" target="_blank" class="sub-name">r/Fidelity</a><p class="sub-desc">Soporte directo de Fidelity y comunidad de usuarios.</p><p class="sub-members">100K+</p></div>
+        <div class="reddit-item"><a href="https://www.reddit.com/r/Bogleheads/wiki/index/" target="_blank" class="sub-name">Wiki de Bogleheads</a><p class="sub-desc">Guía completa de inversión "set-and-forget" — todo lo que necesitan saber.</p><p class="sub-members">Recurso esencial</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 28px;">🇵🇷 Educadores financieros en español (Latinos/Caribeños)</h3>
+    <p style="font-size: 14px; color: var(--text-muted);">Estos creadores de contenido en Instagram, Facebook y otras redes hablan a la cultura latina/caribeña, entienden el contexto cultural, y dan consejos accesibles en español.</p>
+
+    <div class="social-grid">
+      <div class="social-card spanish"><span class="lang-tag">Español</span><div class="creator-name">Jannese Torres-Rodríguez</div><div class="creator-handle">@yoquierodineropodcast</div><p class="creator-focus"><strong>Puertorriqueña</strong>. Podcaster ganadora del Plutus Award 2022. Educa sobre finanzas, emprendimiento e independencia financiera para latinos.</p><div class="platform-links"><a href="https://www.instagram.com/yoquierodineropodcast/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/yoquierodineropodcast" target="_blank" class="platform-link fb">Facebook</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Bilingüe</span><div class="creator-name">Jully-Alma Taveras (Investing Latina)</div><div class="creator-handle">@investinglatina</div><p class="creator-focus">Ganadora del Plutus Award. Experta en finanzas personales bilingüe. Escribe para CNBC, HuffPost. Su enfoque: inversión accesible para mujeres latinas.</p><div class="platform-links"><a href="https://www.instagram.com/investinglatina/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.youtube.com/@investinglatina" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Español</span><div class="creator-name">Luzy King (Viva La Budget)</div><div class="creator-handle">@vivalabudget</div><p class="creator-focus">Certified Financial Planner® latina. Especialista en superar la brecha salarial latina. Consejos prácticos para construir riqueza en español.</p><div class="platform-links"><a href="https://www.instagram.com/vivalabudget/" target="_blank" class="platform-link ig">Instagram</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Bilingüe</span><div class="creator-name">Sahirenys Pierce (Poised Finance)</div><div class="creator-handle">@poisedfinance</div><p class="creator-focus">Educadora financiera latina, retirada en sus 20s. Inventora del "High Five Banking Method." Contenido específico para madres y familias.</p><div class="platform-links"><a href="https://www.instagram.com/poisedfinance/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.youtube.com/@poisedfinance" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Español</span><div class="creator-name">Beatriz Acevedo (SUMA Wealth)</div><div class="creator-handle">@sumawealth</div><p class="creator-focus">Plataforma 100% en español de inclusión financiera para latinos. Tienen "Dinero Toolkit" gratuito para deudas, ahorros, y compra de vivienda.</p><div class="platform-links"><a href="https://www.instagram.com/sumawealth/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/SumaWealth" target="_blank" class="platform-link fb">Facebook</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Bilingüe</span><div class="creator-name">Yanely Espinal (MissBeHelpful)</div><div class="creator-handle">@missbehelpful</div><p class="creator-focus">Educadora dominicana, autora de "Mind Your Money." Directora educativa de Next Gen Personal Finance. Frame financial literacy como justicia social.</p><div class="platform-links"><a href="https://www.instagram.com/missbehelpful/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.youtube.com/@missbehelpful" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Bilingüe</span><div class="creator-name">Giovanna Gonzalez (The First Gen Mentor)</div><div class="creator-handle">@thefirstgenmentor</div><p class="creator-focus">Educadora financiera para la comunidad latina. Especializada en construcción de riqueza generacional para "first-gen" professionals.</p><div class="platform-links"><a href="https://www.instagram.com/thefirstgenmentor/" target="_blank" class="platform-link ig">Instagram</a></div></div>
+      <div class="social-card spanish"><span class="lang-tag">Español</span><div class="creator-name">Jen Hemphill (Her Money Matters)</div><div class="creator-handle">@jenhemphill</div><p class="creator-focus">Colombiana, Accredited Financial Counselor®. Autora del libro "Her Money Matters." Enfocada en mujeres latinas construyendo confianza financiera.</p><div class="platform-links"><a href="https://www.instagram.com/jenhemphill/" target="_blank" class="platform-link ig">Instagram</a></div></div>
+    </div>
+
+    <h3 style="margin-top: 28px;">🌎 Educadores financieros en inglés (los más confiables)</h3>
+    <p style="font-size: 14px; color: var(--text-muted);">Estos son los creadores que recomiendo para profundizar. Todos son educadores genuinos, no vendedores de productos.</p>
+
+    <div class="social-grid">
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">The Money Guy Show</div><div class="creator-handle">@moneyguyshow</div><p class="creator-focus">Brian Preston y Bo Hanson, ambos CFPs profesionales. Mi recomendación #1. Tienen la "Financial Order of Operations" — guía paso a paso de qué hacer con tu dinero en qué orden.</p><div class="platform-links"><a href="https://www.instagram.com/moneyguyshow/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/themoneyguyshow" target="_blank" class="platform-link fb">Facebook</a><a href="https://www.youtube.com/@MoneyGuyShow" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Ben Felix</div><div class="creator-handle">@benfelixcsi</div><p class="creator-focus">CFP canadiense con análisis riguroso basado en evidencia académica. Sus videos sobre IUL, inversión pasiva, y rendimientos esperados son los más educativos que existen.</p><div class="platform-links"><a href="https://www.youtube.com/@BenFelixCSI" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Personal Finance Club</div><div class="creator-handle">@personalfinanceclub</div><p class="creator-focus">Jeremy Schneider. Vendió su empresa por millones a los 36, dedicado a educación financiera. Filosofía simple: invertir consistentemente en index funds.</p><div class="platform-links"><a href="https://www.instagram.com/personalfinanceclub/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/PersonalFinanceClub/" target="_blank" class="platform-link fb">Facebook</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Humphrey Yang</div><div class="creator-handle">@humphreytalks</div><p class="creator-focus">Ex-asesor financiero (Merrill Lynch). 3.4M seguidores en TikTok. Excelente explicando conceptos complejos en formato corto y claro. Sin sesgo de venta.</p><div class="platform-links"><a href="https://www.instagram.com/humphreytalks/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/humphreytalks" target="_blank" class="platform-link fb">Facebook</a><a href="https://www.youtube.com/@humphrey" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Tiffany Aliche (The Budgetnista)</div><div class="creator-handle">@thebudgetnista</div><p class="creator-focus">Autora bestseller del NYT "Get Good with Money." 1.5M seguidores. Excelente para principiantes que quieren orden básico en sus finanzas.</p><div class="platform-links"><a href="https://www.instagram.com/thebudgetnista/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/TheBudgetnista" target="_blank" class="platform-link fb">Facebook</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Tori Dunlap (Her First $100K)</div><div class="creator-handle">@herfirst100k</div><p class="creator-focus">Especializada en educación financiera para mujeres. Autora de "Financial Feminist." Excelente para Stefanie. Combina activismo financiero con consejos prácticos.</p><div class="platform-links"><a href="https://www.instagram.com/herfirst100k/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/herfirst100k/" target="_blank" class="platform-link fb">Facebook</a><a href="https://www.youtube.com/@HerFirst100K" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Erika Kullberg</div><div class="creator-handle">@erikakullberg</div><p class="creator-focus">Abogada que pagó $225K de deuda estudiantil en 2 años. Especialista en "fine print" — cómo leer letra pequeña de contratos financieros, seguros, etc.</p><div class="platform-links"><a href="https://www.instagram.com/erikakullberg/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.facebook.com/ErikaKullberg/" target="_blank" class="platform-link fb">Facebook</a><a href="https://www.youtube.com/@erikakullberg" target="_blank" class="platform-link yt">YouTube</a></div></div>
+      <div class="social-card english"><span class="lang-tag">Inglés</span><div class="creator-name">Ramit Sethi</div><div class="creator-handle">@ramit</div><p class="creator-focus">Autor del bestseller "I Will Teach You To Be Rich." Filosofía: gastar lavishmente en lo que amas, ser frugal en el resto. Cuestiona dogmas financieros tradicionales.</p><div class="platform-links"><a href="https://www.instagram.com/ramit/" target="_blank" class="platform-link ig">Instagram</a><a href="https://www.youtube.com/@ramitsethi" target="_blank" class="platform-link yt">YouTube</a></div></div>
+    </div>
+
+    <div class="protective-box" style="margin-top: 28px;">
+      <h4>⚠ Tip importante sobre seguir educadores en redes sociales</h4>
+      <ul>
+        <li><strong>Eviten</strong> influencers que venden productos específicos (cursos caros, mentorías, IULs). Son vendedores disfrazados.</li>
+        <li><strong>Eviten</strong> contenido que prometa "hacerse rico rápido" o "secretos que los ricos no quieren que sepas."</li>
+        <li><strong>Sigan</strong> a CFPs verificados, autores publicados, o personas con credenciales reconocibles.</li>
+        <li><strong>Recuerden:</strong> incluso buenos educadores no son sus asesores personales. Sus consejos son educación general, no recomendaciones específicas.</li>
+      </ul>
+    </div>
+
+    <div class="resource-section">
+      <h3>📜 Fuentes regulatorias y oficiales</h3>
+      <ul class="resource-list">
+        <li class="resource-item"><span class="res-type regulator">Regulador NY</span><div class="res-title"><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr1902211" target="_blank">Alerta del NYDFS sobre IULs</a></div><div class="res-desc">Comunicado oficial tras 1,400 quejas.</div></li>
+        <li class="resource-item"><span class="res-type spanish">Federal · Español</span><div class="res-title"><a href="https://www.consumerfinance.gov/es/" target="_blank">CFPB en español</a></div><div class="res-desc">Agencia federal de protección al consumidor con guías en español.</div></li>
+        <li class="resource-item"><span class="res-type regulator">Federal</span><div class="res-title"><a href="https://www.investor.gov/" target="_blank">Investor.gov (SEC)</a></div><div class="res-desc">Educación oficial sobre inversiones, calculadoras, advertencias.</div></li>
+      </ul>
+    </div>
+
+    <div class="resource-section">
+      <h3>🧮 Calculadoras y herramientas</h3>
+      <ul class="resource-list">
+        <li class="resource-item"><span class="res-type tool">Calculadora</span><div class="res-title"><a href="https://www.fidelity.com/calculators-tools/retirement-calculator" target="_blank">Calculadora de retiro Fidelity</a></div><div class="res-desc">Estimen cuánto necesitan para retiro y cuánto deben ahorrar mensualmente.</div></li>
+        <li class="resource-item"><span class="res-type tool">Calculadora</span><div class="res-title"><a href="https://www.bankrate.com/banking/savings/rates/" target="_blank">Bankrate — Tasas en tiempo real</a></div><div class="res-desc">Comparen las mejores tasas de cuentas de alto rendimiento y CDs.</div></li>
+        <li class="resource-item"><span class="res-type tool">Comparador</span><div class="res-title"><a href="https://www.savingforcollege.com/" target="_blank">SavingForCollege.com</a></div><div class="res-desc">Comparen 529 plans de todos los estados. Útil para escoger el mejor 529 para Diego.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tools-section">
+    <h3>🧮 ¿Quieren herramientas más detalladas?</h3>
+    <p>Si más adelante les interesa profundizar — modelar diferentes escenarios con sliders interactivos, calcular cuánta cobertura necesitan según sus ingresos específicos, o explorar qué pasaría si pausan pagos en cualquier año — pueden cambiar a la pestaña <strong>"Herramientas Avanzadas"</strong> en la parte superior. Está disponible cuando se sientan listos. No es necesaria para tomar la decisión inicial.</p>
+  </div>
+
+  <div class="final-rec">
+    <h2>💚 Mi recomendación honesta para su familia</h2>
+    <p>Luis y Stefanie, ustedes están en el momento perfecto para construir bases financieras sólidas: jóvenes, sanos, con un hijo que adoran, y disciplina para apartar $250 al mes. Eso es valioso.</p>
+    <p>El IUL no es el villano del cuento — es simplemente el producto equivocado para su situación. La frase "libre de riesgo" es técnicamente cierta para un solo tipo de riesgo, pero esconde otros cinco riesgos documentados por reguladores oficiales.</p>
+    <p><strong>Para Diego:</strong> en vez de pagar $43.50/mes por una póliza de vida innecesaria, esos mismos $43.50 invertidos en un UTMA + 529 le construirán un futuro real — aproximadamente $17,600 disponibles a sus 18 años, en vez de $0 en valor de efectivo de la póliza.</p>
+    <p>Para perfiles conservadores como el de Luis, hay opciones genuinamente seguras (CDs, bonos del Tesoro, cuentas de alto rendimiento) con estabilidad real. Y para crecimiento a largo plazo, plataformas como <strong>Fidelity y Vanguard</strong> ofrecen acceso a los mejores index funds del mundo con costos casi cero.</p>
+    <div class="highlight"><strong>Mi consejo más práctico:</strong> Den los pasos de la Parte 9 durante un mes, configurando todo automáticamente. En 6-7 horas totales tendrán un sistema financiero completo: protección para los padres, inversión inteligente para todos, y un futuro real para Diego. Después, todo funciona solo.</div>
+    <p>Cuiden mucho a Diego. Y cuiden de ustedes — para que puedan cuidarlo a él.</p>
+  </div>
+
+  </div><!-- END view-guide -->
+
+  <div id="view-tools" class="main-view">
+
+    <div class="tools-intro">
+      <h2>🧮 Centro de herramientas avanzadas</h2>
+      <p>Aquí pueden modelar su situación específica con sliders interactivos, calcular cuánta cobertura necesitan según sus ingresos, evaluar diferentes escenarios de mercado, y revisar las preguntas críticas que deben hacerle a Héctor. Estas herramientas son <strong>complementarias</strong> a la guía principal — no necesitan usarlas para tomar la decisión inicial, pero están aquí cuando quieran profundizar.</p>
+    </div>
+
+    <div class="tool-tabs">
+      <button class="tool-tab active" onclick="showTool('calc')">📊 Calculadora</button>
+      <button class="tool-tab" onclick="showTool('cobertura')">🛡 Cobertura</button>
+      <button class="tool-tab" onclick="showTool('escenarios')">📈 Escenarios</button>
+      <button class="tool-tab" onclick="showTool('whatif')">⚠ ¿Y si pausan?</button>
+      <button class="tool-tab" onclick="showTool('preguntas')">❓ Preguntas</button>
+      <button class="tool-tab" onclick="showTool('glosario')">📖 Glosario</button>
+    </div>
+
+    <div id="tool-calc" class="tool-content active">
+      <div class="tool-card">
+        <h3>Calculadora de proyección a largo plazo</h3>
+        <p class="tool-subtitle">Ajusta los valores para modelar tu situación específica. La proyección se actualiza automáticamente.</p>
+
+        <div class="input-grid">
+          <div>
+            <div class="input-group"><div class="range-display"><label>Presupuesto mensual total</label><span class="range-value" id="budgetVal">$250</span></div><input type="range" id="budget" min="100" max="1000" step="25" value="250"><p class="help">Lo que pueden destinar al mes</p></div>
+            <div class="input-group"><div class="range-display"><label>Horizonte de inversión</label><span class="range-value" id="yearsVal">30 años</span></div><input type="range" id="years" min="10" max="40" step="5" value="30"><p class="help">Hasta el retiro o edad meta</p></div>
+            <div class="input-group"><div class="range-display"><label>Retorno esperado (alternativa)</label><span class="range-value" id="rothRateVal">7%</span></div><input type="range" id="rothRate" min="3" max="10" step="0.5" value="7"><p class="help">Promedio histórico mercado: ~7%. Conservador: 5%</p></div>
+            <div class="input-group"><div class="range-display"><label>Retorno neto IUL (después de cargos)</label><span class="range-value" id="iulRateVal">4.5%</span></div><input type="range" id="iulRate" min="2" max="7" step="0.5" value="4.5"><p class="help">Análisis independientes: 3-5% típico después de costos</p></div>
+          </div>
+          <div>
+            <div class="input-group"><label>Costo Term Life Luis ($1M, 30 años)</label><input type="number" id="termLuis" value="45" step="5"><p class="help">Cotizar en Haven Life, Ladder, Banner Life</p></div>
+            <div class="input-group"><label>Costo Term Life Stefanie ($750K, 30 años)</label><input type="number" id="termStef" value="32" step="5"></div>
+            <div class="input-group"><label>Inversión para Diego (UTMA + 529)</label><input type="number" id="diegoAmt" value="40" step="5"><p class="help">Reemplaza la póliza IUL de $43.50</p></div>
+            <div class="result-box"><div class="result-label">Disponible para inversión propia</div><div class="result-value" id="rothMonthly">$133</div><div class="result-detail">Después de cubrir term life de los padres y cuentas de Diego</div></div>
+          </div>
+        </div>
+
+        <div class="tool-compare-grid">
+          <div class="tool-compare-box iul"><h4>🟠 Estrategia IUL</h4><div class="small">Valor proyectado al final del período</div><div class="big-number" id="iulFinal">$95,000</div><div class="small">Aportación total: <span id="iulTotal">$90,108</span></div><div class="small">Cobertura: <span id="iulCov">$426,786</span></div></div>
+          <div class="tool-compare-box term"><h4>🟢 Term Life + Inversión</h4><div class="small">Valor proyectado al final del período</div><div class="big-number" id="termFinal">$200,000</div><div class="small">Aportación inversión: <span id="termTotal">$60,120</span></div><div class="small">Cobertura: <span id="termCov">$1,750,000</span></div></div>
+        </div>
+
+        <div class="chart-container"><canvas id="growthChart" width="800" height="350"></canvas></div>
+
+        <div class="verdict-card"><div class="verdict-title">Veredicto matemático</div><div class="verdict-msg" id="verdict">Calculando...</div></div>
+      </div>
+    </div>
+
+    <div id="tool-cobertura" class="tool-content">
+      <div class="tool-card">
+        <h3>¿Cuánta cobertura de vida realmente necesitan?</h3>
+        <p class="tool-subtitle">Calcula tu necesidad real usando el método DIME (Deudas + Ingresos + Educación) ajustado.</p>
+
+        <div class="input-grid">
+          <div>
+            <div class="input-group"><label>Ingreso anual de Luis ($)</label><input type="number" id="incomeLuis" value="85000" step="5000"></div>
+            <div class="input-group"><label>Ingreso anual de Stefanie ($)</label><input type="number" id="incomeStef" value="60000" step="5000"></div>
+            <div class="input-group"><label>Saldo de hipoteca + deudas mayores ($)</label><input type="number" id="debts" value="180000" step="10000"></div>
+            <div class="input-group"><label>Edad de Diego (años)</label><input type="number" id="diegoAge" value="3" min="0" max="18"></div>
+            <div class="input-group"><label>Costo educación universitaria estimado ($)</label><input type="number" id="education" value="120000" step="10000"><p class="help">~$120K para universidad privada en PR/EEUU</p></div>
+            <div class="input-group"><label>Años de reemplazo de ingreso</label><input type="number" id="replaceYears" value="15" min="5" max="25"><p class="help">Recomendado: hasta que Diego sea independiente</p></div>
+          </div>
+          <div>
+            <div class="result-box"><div class="result-label">Cobertura recomendada para Luis</div><div class="result-value" id="coverLuis">$1,475,000</div><div class="result-detail">Reemplazo de ingreso + deudas + educación de Diego</div></div>
+            <div class="result-box" style="margin-top: 12px;"><div class="result-label">Cobertura recomendada para Stefanie</div><div class="result-value" id="coverStef">$1,020,000</div><div class="result-detail">Reemplazo de ingreso + cuidado de Diego</div></div>
+            <div class="result-box alert" style="margin-top: 12px;"><div class="result-label">Comparación con propuesta IUL</div><div class="result-value" id="gap">-$2,068,214</div><div class="result-detail">El IUL los deja gravemente subasegurados</div></div>
+          </div>
+        </div>
+
+        <div class="info-banner"><strong>💡 Por qué importa:</strong> El propósito principal del seguro de vida es proteger a los dependientes contra la pérdida catastrófica de ingreso. Subasegurarse es uno de los errores más comunes y costosos. La cobertura de $126,786 que les ofrecen para Luis representa apenas <strong id="coverPercent">9%</strong> de la cobertura que realmente necesitan.</div>
+      </div>
+    </div>
+
+    <div id="tool-escenarios" class="tool-content">
+      <div class="tool-card">
+        <h3>Simulador de escenarios de mercado</h3>
+        <p class="tool-subtitle">¿Qué pasa si el mercado tiene desempeño bajo, normal, o alto durante 30 años?</p>
+
+        <div class="scenario-buttons">
+          <button class="scenario-btn active" onclick="setScenario('bear', this)">🐻 Bajista (3%)</button>
+          <button class="scenario-btn" onclick="setScenario('conservative', this)">🟡 Conservador (5%)</button>
+          <button class="scenario-btn" onclick="setScenario('historical', this)">📊 Histórico (7%)</button>
+          <button class="scenario-btn" onclick="setScenario('bull', this)">🐂 Alcista (9%)</button>
+        </div>
+
+        <table class="scenario-table">
+          <thead><tr><th>Escenario</th><th class="num">IUL</th><th class="num">Term + Inversión</th><th class="num">Diferencia</th></tr></thead>
+          <tbody id="scenarioTable">
+            <tr id="row-bear" class="highlighted"><td><strong>🐻 Mercado bajista</strong><br><span class="small" style="color:var(--text-muted); font-size:12px;">Décadas perdidas</span></td><td class="num">$72,000</td><td class="num">$96,500</td><td class="num" style="color:var(--teal);">+$24,500 (+34%)</td></tr>
+            <tr id="row-conservative"><td><strong>🟡 Conservador</strong><br><span class="small" style="color:var(--text-muted); font-size:12px;">Caps comprimidos</span></td><td class="num">$95,000</td><td class="num">$139,000</td><td class="num" style="color:var(--teal);">+$44,000 (+46%)</td></tr>
+            <tr id="row-historical"><td><strong>📊 Histórico (esperado)</strong><br><span class="small" style="color:var(--text-muted); font-size:12px;">Promedio S&amp;P 500</span></td><td class="num">$118,000</td><td class="num">$203,000</td><td class="num" style="color:var(--teal); font-weight:700;">+$85,000 (+72%)</td></tr>
+            <tr id="row-bull"><td><strong>🐂 Alcista</strong><br><span class="small" style="color:var(--text-muted); font-size:12px;">Mercado favorable</span></td><td class="num">$152,000</td><td class="num">$298,000</td><td class="num" style="color:var(--teal);">+$146,000 (+96%)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-banner"><strong>📌 Hallazgo crítico:</strong> En <strong>todos los escenarios</strong>, incluyendo el bajista, la estrategia Term + Inversión supera al IUL. Los caps del IUL limitan ganancias en años buenos pero los costos del seguro continúan en años malos.</div>
+      </div>
+    </div>
+
+    <div id="tool-whatif" class="tool-content">
+      <div class="tool-card">
+        <h3>¿Qué pasa si necesitan pausar pagos?</h3>
+        <p class="tool-subtitle">La vida real cambia. Veamos cómo cada estrategia responde a situaciones comunes.</p>
+
+        <div class="tool-compare-grid">
+          <div class="tool-compare-box iul"><h4>🟠 IUL si pausan pagos</h4><div style="margin-top: 14px; font-size: 14px; line-height: 1.7;"><strong>Año 1-2:</strong> Probable lapse. Recuperan ~$0-$300.<br><br><strong>Año 3-5:</strong> Surrender charges 80-100%. Pérdida casi total.<br><br><strong>Año 5-10:</strong> Surrender charges 30-70%. Pérdida significativa.<br><br><strong>Año 10-15:</strong> Surrender charges decrecientes pero presentes.<br><br><strong>Año 15+:</strong> Sin surrender charges, pero costos del seguro pueden colapsar póliza eventualmente.</div></div>
+          <div class="tool-compare-box term"><h4>🟢 Term + Inversión si pausan pagos</h4><div style="margin-top: 14px; font-size: 14px; line-height: 1.7;"><strong>Term Life:</strong> Pausan, pierden cobertura, sin penalidad.<br><br><strong>Inversión:</strong> El dinero ya invertido <strong>sigue creciendo</strong>. Sin penalidad, sin cargos.<br><br><strong>Liquidez:</strong> Pueden retirar las aportaciones (no las ganancias) en cualquier momento sin penalidad.<br><br><strong>Reanudan después:</strong> Cuando sea, sin papeleo. Solo siguen aportando.</div></div>
+        </div>
+
+        <h3 style="margin-top: 32px;">Calculadora de pérdida si cancelan IUL</h3>
+        <div class="input-grid" style="margin-top: 16px;">
+          <div><div class="input-group"><div class="range-display"><label>Año en el que cancelan</label><span class="range-value" id="cancelYearVal">3</span></div><input type="range" id="cancelYear" min="1" max="20" step="1" value="3"></div></div>
+          <div>
+            <div class="result-box alert"><div class="result-label">Total aportado al IUL</div><div class="result-value" id="totalPaid">$9,011</div></div>
+            <div class="result-box alert" style="margin-top: 12px;"><div class="result-label">Lo que recuperan después de surrender charges</div><div class="result-value" id="recovered">~$1,800</div><div class="result-detail">Pérdida: <span id="lossAmount">$7,211 (80%)</span></div></div>
+          </div>
+        </div>
+
+        <div class="info-banner" style="background: var(--orange-light); border-left-color: var(--orange);"><strong>🚨 Realidad estadística:</strong> Estudios de la Society of Actuaries muestran que aproximadamente el <strong>40-50% de las pólizas de vida permanente son canceladas en los primeros 10 años</strong>. La mayoría de esos titulares pierden dinero en términos absolutos.</div>
+      </div>
+    </div>
+
+    <div id="tool-preguntas" class="tool-content">
+      <div class="tool-card">
+        <h3>Checklist: Preguntas críticas para Héctor</h3>
+        <p class="tool-subtitle">Marquen cada pregunta cuando obtengan respuesta documentada (no verbal). Si Héctor evita, cambia el tema, o no provee documentación de alguna pregunta, ESO ES la respuesta sobre si vale la pena seguir.</p>
+
+        <div id="checklist">
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority crit">Crítica</span>¿Cuál es la <strong>comisión total</strong> que recibes en el primer año por las tres pólizas?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority crit">Crítica</span>Una <strong>illustration formal por escrito</strong> de cada póliza mostrando lado a lado: valor garantizado vs. valor proyectado a 5, 10, 20 y 30 años.</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority crit">Crítica</span><strong>Tabla completa de surrender charges</strong> año por año (años 1-15+).</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority crit">Crítica</span><strong>Cap, participation rate y floor</strong> actuales — y bajo qué circunstancias contractuales pueden modificarse.</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority high">Alta</span><strong>Costo del seguro (COI) proyectado</strong> a edades 60, 70, 80 y 90.</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority high">Alta</span>¿Qué sucede si <strong>pausamos pagos</strong> después de 5 años? ¿Y después de 10?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority high">Alta</span>¿Por qué Luis tiene <strong>menor cobertura ($126,786) pagando MAYOR prima ($106.80)</strong> que Stefanie?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority high">Alta</span>¿Cuál es la justificación para <strong>$150,000 sobre Diego</strong> versus un child rider económico?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority high">Alta</span>Explicación detallada de <strong>cómo funcionan los retiros vía policy loans</strong> y consecuencias fiscales si la póliza colapsa.</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority med">Media</span>¿Es la aseguradora una <strong>compañía mutual o stock</strong>? ¿Cuál es su rating de AM Best?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority med">Media</span>Si cancelamos dentro del <strong>período de free-look</strong> (10-30 días), ¿hay penalidad?</div></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><div class="checkbox"></div><div class="text"><span class="priority med">Media</span>¿Tienes <strong>licencia fiduciaria</strong> o eres broker que cobra comisión?</div></div>
+        </div>
+
+        <div class="info-banner"><strong>⚖ Diferencia crucial:</strong> Un broker tiene obligación de "suitability" (que el producto sea apropiado), pero un fiduciario tiene obligación legal de actuar en el <strong>mejor interés del cliente</strong>. Brokers pueden recomendar productos que les pagan más comisión incluso si hay alternativas mejores.</div>
+      </div>
+    </div>
+
+    <div id="tool-glosario" class="tool-content">
+      <div class="tool-card">
+        <h3>Glosario de términos financieros</h3>
+        <p class="tool-subtitle">Toca cada término para ver su definición.</p>
+
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">IUL (Indexed Universal Life)</div><div class="glossary-def">Seguro de vida permanente cuyo valor de efectivo crece atado a un índice bursátil. Tiene un floor (típicamente 0%) y un cap (típicamente 8-12%). Los costos internos del seguro y cargos administrativos se descuentan del valor de efectivo.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Term Life</div><div class="glossary-def">Seguro de vida temporal por un período fijo (10, 20 o 30 años). Solo paga si el asegurado fallece durante ese período. Costo típico: 5-10x menor que vida permanente para la misma cobertura.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Index Fund</div><div class="glossary-def">Una "canasta" que automáticamente compra pedacitos de cientos de empresas. Por ejemplo, un index fund del S&amp;P 500 da pedacitos de las 500 empresas más grandes de EE.UU. La forma más simple y barata de invertir.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">ETF (Exchange-Traded Fund)</div><div class="glossary-def">Primo cercano del index fund. La diferencia técnica es cómo se compra/vende, pero para alguien que solo quiere "comprar y olvidarse," ETF e index fund se comportan casi igual.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">UTMA/UGMA</div><div class="glossary-def">Cuentas custodiales para menores. El dinero pertenece al niño desde el día uno, pero los padres lo manejan hasta que el menor cumpla 18-21 años. Sin restricciones de uso.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">529 Plan</div><div class="glossary-def">Cuenta de inversión específica para educación con crecimiento libre de impuestos federales. Si se usa para gastos educativos calificados, las ganancias no se gravan.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Roth IRA</div><div class="glossary-def">Cuenta de retiro donde aportas dinero ya tributado. Las ganancias y retiros (después de los 59½) son libres de impuestos federales. En PR está regulada por Hacienda con reglas distintas.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Cap (techo)</div><div class="glossary-def">El máximo retorno que un IUL puede acreditar en un período. Si el cap es 10% y el S&amp;P 500 sube 25%, solo recibes 10%. Las aseguradoras pueden bajarlo unilateralmente.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Floor (piso)</div><div class="glossary-def">El retorno mínimo de un IUL en períodos negativos del mercado, típicamente 0%. PERO los costos del seguro siguen descontándose, así que el cash value sí puede bajar.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">COI (Cost of Insurance)</div><div class="glossary-def">Costo interno del componente de seguro de vida del IUL, descontado mensualmente del cash value. AUMENTA con la edad. A los 70-80 años puede consumir el cash value entero.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Surrender Charges</div><div class="glossary-def">Cargos que la aseguradora cobra si cancelas la póliza durante los primeros 10-15 años. Pueden ser hasta 80-100% del cash value en los primeros años.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Lapse</div><div class="glossary-def">Cuando una póliza se cancela porque el cash value no cubre los costos del seguro. Resultado: pierdes cobertura, pierdes cash value, y si tenías préstamos pendientes, recibes factura de impuestos.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Expense Ratio</div><div class="glossary-def">Costo anual de un fondo de inversión. Un S&amp;P 500 index fund moderno cobra 0.03% (FXAIX) o incluso 0.00% (FZROX). Un IUL tiene "expense ratio efectivo" del 1-3%.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Fiduciario vs. Suitability</div><div class="glossary-def">Un asesor fiduciario tiene obligación legal de actuar en el mejor interés del cliente. Un broker con estándar de "suitability" solo necesita recomendar productos "apropiados" — incluso si hay alternativas mejores.</div></div>
+        <div class="glossary-item" onclick="toggleGlossary(this)"><div class="glossary-term">Free-Look Period</div><div class="glossary-def">Período (10-30 días según el estado) después de comprar una póliza durante el cual puedes cancelar sin penalidad. En PR es típicamente 10-15 días. SI firman algo, ÚSENLO para revisar todo en frío.</div></div>
+      </div>
+    </div>
+
+  </div><!-- END view-tools -->
+
+  <div class="footer">
+    <strong>Aviso importante:</strong> Esta guía es educativa y refleja principios generales de planificación financiera. No soy planificador financiero certificado y esta guía no constituye consejo financiero personalizado, legal o tributario. Las cotizaciones, tasas, y enlaces son válidos al momento de creación.
+    <br><br>
+    Las IRAs en Puerto Rico están reguladas por el Departamento de Hacienda de PR. Las cuentas de brokerage en Fidelity/Vanguard son accesibles para residentes de PR pero el tratamiento contributivo es distinto. UTMA/UGMA y 529 plans están disponibles desde PR sin restricciones.
+    <br><br>
+    Antes de tomar decisiones significativas, consideren consultar con un Certified Financial Planner® fiduciario fee-only.
+    <br><br>
+    <strong>Preparado con cariño para Luis, Stefanie y Diego · Mayo 2026</strong>
+  </div>
+
+</div>
+
+<script>
+function showMainView(viewName) {
+  document.querySelectorAll('.main-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showTool(toolName) {
+  document.querySelectorAll('.tool-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tool-' + toolName).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtK(n) { return '$' + (Math.round(n/1000)).toLocaleString('en-US') + 'K'; }
+
+function calculateGrowth(monthly, annualRate, years) {
+  const r = annualRate / 12 / 100;
+  const n = years * 12;
+  if (r === 0) return monthly * n;
+  return monthly * ((Math.pow(1 + r, n) - 1) / r);
+}
+
+function updateCalc() {
+  const budget = +document.getElementById('budget').value;
+  const years = +document.getElementById('years').value;
+  const rothRate = +document.getElementById('rothRate').value;
+  const iulRate = +document.getElementById('iulRate').value;
+  const termLuis = +document.getElementById('termLuis').value;
+  const termStef = +document.getElementById('termStef').value;
+  const diegoAmt = +document.getElementById('diegoAmt').value;
+
+  document.getElementById('budgetVal').textContent = '$' + budget;
+  document.getElementById('yearsVal').textContent = years + ' años';
+  document.getElementById('rothRateVal').textContent = rothRate + '%';
+  document.getElementById('iulRateVal').textContent = iulRate + '%';
+
+  const termTotal = termLuis + termStef;
+  const rothMonthly = Math.max(0, budget - termTotal - diegoAmt);
+  document.getElementById('rothMonthly').textContent = fmt(rothMonthly);
+
+  const iulFinal = calculateGrowth(budget, iulRate, years);
+  const iulTotal = budget * 12 * years;
+  const iulCov = budget * 1700;
+
+  const termFinal = calculateGrowth(rothMonthly, rothRate, years);
+  const rothTotal = rothMonthly * 12 * years;
+  const termCov = 1750000;
+
+  document.getElementById('iulFinal').textContent = fmt(iulFinal);
+  document.getElementById('iulTotal').textContent = fmt(iulTotal);
+  document.getElementById('iulCov').textContent = fmt(iulCov);
+
+  document.getElementById('termFinal').textContent = fmt(termFinal);
+  document.getElementById('termTotal').textContent = fmt(rothTotal);
+  document.getElementById('termCov').textContent = fmt(termCov);
+
+  const diff = termFinal - iulFinal;
+  const pct = iulFinal > 0 ? ((diff / iulFinal) * 100).toFixed(0) : 0;
+  const verdict = document.getElementById('verdict');
+
+  if (rothMonthly < 50) {
+    verdict.innerHTML = '<span style="color:var(--orange);">⚠ Con esta configuración, queda muy poco para inversión propia. Considera ajustar el costo del seguro o aumentar el presupuesto.</span>';
+  } else if (diff > 0) {
+    verdict.innerHTML = 'Con tu configuración actual, la estrategia <strong>Term + Inversión genera ' + fmt(diff) + ' más</strong> al final de ' + years + ' años (+' + pct + '%) que el IUL, manteniendo además cobertura sustancialmente mayor.';
+  } else {
+    verdict.innerHTML = 'Con esta configuración el IUL supera a Term+Inversión, pero esto requiere supuestos optimistas sobre el retorno neto del IUL.';
+  }
+
+  drawChart(rothMonthly, rothRate, budget, iulRate, years);
+}
+
+function drawChart(rothMonthly, rothRate, iulMonthly, iulRate, years) {
+  const canvas = document.getElementById('growthChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const padding = { top: 30, right: 20, bottom: 50, left: 80 };
+  const chartW = W - padding.left - padding.right;
+  const chartH = H - padding.top - padding.bottom;
+
+  const rothData = [], iulData = [];
+  for (let i = 0; i <= years; i++) {
+    rothData.push(calculateGrowth(rothMonthly, rothRate, i));
+    iulData.push(calculateGrowth(iulMonthly, iulRate, i));
+  }
+
+  const maxVal = Math.max(...rothData, ...iulData) * 1.1;
+
+  ctx.fillStyle = '#fafbfc';
+  ctx.fillRect(padding.left, padding.top, chartW, chartH);
+
+  ctx.strokeStyle = '#eef0f3';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = padding.top + (chartH * i / 5);
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(padding.left + chartW, y);
+    ctx.stroke();
+
+    const val = maxVal * (1 - i / 5);
+    ctx.fillStyle = '#5a6878';
+    ctx.font = '11px -apple-system';
+    ctx.textAlign = 'right';
+    ctx.fillText(fmtK(val), padding.left - 8, y + 4);
+  }
+
+  ctx.fillStyle = '#5a6878';
+  ctx.textAlign = 'center';
+  for (let i = 0; i <= years; i += 5) {
+    const x = padding.left + (chartW * i / years);
+    ctx.fillText('Año ' + i, x, H - padding.bottom + 18);
+  }
+
+  ctx.strokeStyle = '#d97757';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  iulData.forEach((v, i) => {
+    const x = padding.left + (chartW * i / years);
+    const y = padding.top + chartH - (chartH * v / maxVal);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  ctx.strokeStyle = '#00A889';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  rothData.forEach((v, i) => {
+    const x = padding.left + (chartW * i / years);
+    const y = padding.top + chartH - (chartH * v / maxVal);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  ctx.font = 'bold 12px -apple-system';
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#00A889';
+  ctx.fillRect(padding.left + 20, 10, 14, 14);
+  ctx.fillStyle = '#1a2332';
+  ctx.fillText('Term + Inversión', padding.left + 40, 21);
+
+  ctx.fillStyle = '#d97757';
+  ctx.fillRect(padding.left + 200, 10, 14, 14);
+  ctx.fillStyle = '#1a2332';
+  ctx.fillText('IUL', padding.left + 220, 21);
+
+  const finalRoth = rothData[years];
+  const finalIul = iulData[years];
+
+  ctx.fillStyle = '#00A889';
+  ctx.font = 'bold 13px -apple-system';
+  ctx.textAlign = 'right';
+  ctx.fillText(fmtK(finalRoth), padding.left + chartW - 5, padding.top + chartH - (chartH * finalRoth / maxVal) - 8);
+
+  ctx.fillStyle = '#d97757';
+  ctx.fillText(fmtK(finalIul), padding.left + chartW - 5, padding.top + chartH - (chartH * finalIul / maxVal) + 18);
+}
+
+function updateCobertura() {
+  const incomeLuis = +document.getElementById('incomeLuis').value;
+  const incomeStef = +document.getElementById('incomeStef').value;
+  const debts = +document.getElementById('debts').value;
+  const education = +document.getElementById('education').value;
+  const replaceYears = +document.getElementById('replaceYears').value;
+
+  const coverLuis = (incomeLuis * replaceYears) + debts + education;
+  const coverStef = (incomeStef * replaceYears) + (debts * 0.3) + education;
+  const totalNeeded = coverLuis + coverStef;
+  const totalIUL = 426786;
+  const gap = totalIUL - totalNeeded;
+  const luisPct = ((126786 / coverLuis) * 100).toFixed(0);
+
+  document.getElementById('coverLuis').textContent = fmt(coverLuis);
+  document.getElementById('coverStef').textContent = fmt(coverStef);
+  document.getElementById('gap').textContent = (gap < 0 ? '-' : '+') + fmt(Math.abs(gap));
+  document.getElementById('coverPercent').textContent = luisPct + '%';
+}
+
+function setScenario(type, btn) {
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#scenarioTable tr').forEach(r => r.classList.remove('highlighted'));
+  document.getElementById('row-' + type).classList.add('highlighted');
+}
+
+function updateWhatIf() {
+  const year = +document.getElementById('cancelYear').value;
+  document.getElementById('cancelYearVal').textContent = year;
+
+  const monthly = 250.30;
+  const totalPaid = monthly * 12 * year;
+
+  const surrenderPct = year <= 1 ? 0.97 : year <= 2 ? 0.85 : year <= 3 ? 0.75 :
+                       year <= 5 ? 0.55 : year <= 7 ? 0.40 : year <= 10 ? 0.20 :
+                       year <= 13 ? 0.08 : 0;
+
+  const cashValueRate = year <= 1 ? 0.05 : year <= 2 ? 0.20 : year <= 3 ? 0.30 :
+                        year <= 5 ? 0.50 : year <= 7 ? 0.65 : year <= 10 ? 0.80 : 0.90;
+
+  const cashValue = totalPaid * cashValueRate;
+  const recovered = cashValue * (1 - surrenderPct);
+  const loss = totalPaid - recovered;
+  const lossPct = ((loss / totalPaid) * 100).toFixed(0);
+
+  document.getElementById('totalPaid').textContent = fmt(totalPaid);
+  document.getElementById('recovered').textContent = '~' + fmt(recovered);
+  document.getElementById('lossAmount').textContent = fmt(loss) + ' (' + lossPct + '%)';
+}
+
+function toggleCheck(el) { el.classList.toggle('checked'); }
+function toggleGlossary(el) { el.classList.toggle('open'); }
+
+document.addEventListener('DOMContentLoaded', function() {
+  ['budget', 'years', 'rothRate', 'iulRate', 'termLuis', 'termStef', 'diegoAmt'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateCalc);
+  });
+
+  ['incomeLuis', 'incomeStef', 'debts', 'education', 'replaceYears', 'diegoAge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateCobertura);
+  });
+
+  const cancelYearEl = document.getElementById('cancelYear');
+  if (cancelYearEl) cancelYearEl.addEventListener('input', updateWhatIf);
+
+  if (document.getElementById('budget')) updateCalc();
+  if (document.getElementById('incomeLuis')) updateCobertura();
+  if (document.getElementById('cancelYear')) updateWhatIf();
+});
+</script>
+
+</body>
+</html>
